@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_BLUEPRINT_CLASS_FUNCTION_LIBRARY_BLUEPRINT
+  operation_name: blueprint.class.function_library_blueprint.template
+  description: Template for Blueprint/Class/FunctionLibraryBlueprint.
+  tags:
+  - blueprint
+  - class
+  - function_library_blueprint
+  template_key: Blueprint/Class/FunctionLibraryBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.function_library_blueprint
+  class: FunctionLibraryBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: FunctionLibraryBlueprint
+target:
+  asset_path: /Game/Templates/Blueprint/Class/FunctionLibraryBlueprint/T_FunctionLibraryBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: BlueprintFunctionLibrary
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.function_library_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.function_library_blueprint.special_blueprint_class

@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_EDITOR_UTILITY_BLUTILITY
+  operation_name: editor.utility.blutility.template
+  description: Template for Editor/Utility/Blutility.
+  tags:
+  - editor
+  - utility
+  - blutility
+  template_key: Editor/Utility/Blutility
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.utility.blutility
+  class: BlutilityAction
+asset:
+  domain: Editor
+  family: Utility
+  type: Blutility
+target:
+  asset_path: /Game/Templates/Editor/Utility/Blutility/T_Blutility
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: GlobalEditorUtilityBase
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.utility.blutility.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.utility.blutility.special_blueprint_class

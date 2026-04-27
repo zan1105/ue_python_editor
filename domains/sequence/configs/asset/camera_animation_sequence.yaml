@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_SEQUENCE_ASSET_CAMERA_ANIMATION_SEQUENCE
+  operation_name: sequence.asset.camera_animation_sequence.template
+  description: Template for Sequence/Asset/CameraAnimationSequence.
+  tags:
+  - sequence
+  - asset
+  - camera_animation_sequence
+  template_key: Sequence/Asset/CameraAnimationSequence
+  codex_ready: true
+handler:
+  module: domains.sequence.scripts.asset.camera_animation_sequence
+  class: CameraAnimationSequenceAction
+asset:
+  domain: Sequence
+  family: Asset
+  type: CameraAnimationSequence
+target:
+  asset_path: /Game/Templates/Sequence/Asset/CameraAnimationSequence/T_CameraAnimationSequence
+  class_hint: CameraAnimationSequence
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: CameraAnimationSequence
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: sequence.asset.camera_animation_sequence.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: sequence.asset.camera_animation_sequence.factory_or_template

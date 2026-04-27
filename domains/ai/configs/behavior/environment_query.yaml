@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AI_BEHAVIOR_ENVIRONMENT_QUERY
+  operation_name: ai.behavior.environment_query.template
+  description: Template for AI/Behavior/EnvironmentQuery.
+  tags:
+  - ai
+  - behavior
+  - environment_query
+  template_key: AI/Behavior/EnvironmentQuery
+  codex_ready: true
+handler:
+  module: domains.ai.scripts.behavior.environment_query
+  class: EnvironmentQueryAction
+asset:
+  domain: AI
+  family: Behavior
+  type: EnvironmentQuery
+target:
+  asset_path: /Game/Templates/AI/Behavior/EnvironmentQuery/T_EnvironmentQuery
+  class_hint: EnvironmentQuery
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: EnvironmentQuery
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ai.behavior.environment_query.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ai.behavior.environment_query.factory_or_template

@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_INPUT_ACTION_INPUT_ACTION
+  operation_name: input.action.input_action.example
+  description: Template for Input/Action/InputAction.
+  tags:
+  - action
+  - example
+  - input
+  - input_action
+  template_key: Input/Action/InputAction
+  codex_ready: true
+handler:
+  module: domains.input.scripts.action.input_action
+  class: InputActionAction
+asset:
+  domain: Input
+  family: Action
+  type: InputAction
+target:
+  asset_path: /Game/Examples/Input/Action/InputAction/EX_InputAction
+  class_hint: InputAction
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: InputActionFactory
+  parent_class: ''
+  asset_class: InputAction
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: input.action.input_action.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: input.action.input_action.factory_or_template

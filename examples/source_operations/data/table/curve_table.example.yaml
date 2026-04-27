@@ -1,0 +1,48 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_TABLE_CURVE_TABLE
+  operation_name: data.table.curve_table.example
+  description: Template for Data/Table/CurveTable.
+  tags:
+  - curve_table
+  - data
+  - example
+  - table
+  template_key: Data/Table/CurveTable
+  codex_ready: true
+handler:
+  module: domains.data.scripts.table.curve_table
+  class: CurveTableAction
+asset:
+  domain: Data
+  family: Table
+  type: CurveTable
+target:
+  asset_path: /Game/Examples/Data/Table/CurveTable/EX_CurveTable
+  class_hint: CurveTable
+  create_if_missing: true
+strategy:
+  create_strategy: special_data_table
+  factory_hint: CurveTableFactory
+  parent_class: ''
+  asset_class: CurveTable
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  table_mode: curve
+  source:
+    json_file: ''
+    csv_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.table.curve_table.special_data_table
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.table.curve_table.special_data_table

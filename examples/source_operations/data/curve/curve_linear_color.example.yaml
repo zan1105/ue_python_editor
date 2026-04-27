@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_CURVE_CURVE_LINEAR_COLOR
+  operation_name: data.curve.curve_linear_color.example
+  description: Template for Data/Curve/CurveLinearColor.
+  tags:
+  - curve
+  - curve_linear_color
+  - data
+  - example
+  template_key: Data/Curve/CurveLinearColor
+  codex_ready: true
+handler:
+  module: domains.data.scripts.curve.curve_linear_color
+  class: CurveLinearColorAction
+asset:
+  domain: Data
+  family: Curve
+  type: CurveLinearColor
+target:
+  asset_path: /Game/Examples/Data/Curve/CurveLinearColor/EX_CurveLinearColor
+  class_hint: CurveLinearColor
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: CurveLinearColorFactory
+  parent_class: ''
+  asset_class: CurveLinearColor
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.curve.curve_linear_color.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.curve.curve_linear_color.factory_or_template

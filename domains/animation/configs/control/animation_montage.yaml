@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_CONTROL_ANIMATION_MONTAGE
+  operation_name: animation.control.animation_montage.template
+  description: Template for Animation/Control/AnimationMontage.
+  tags:
+  - animation
+  - control
+  - animation_montage
+  template_key: Animation/Control/AnimationMontage
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.control.animation_montage
+  class: AnimationMontageAction
+asset:
+  domain: Animation
+  family: Control
+  type: AnimationMontage
+target:
+  asset_path: /Game/Templates/Animation/Control/AnimationMontage/T_AnimationMontage
+  class_hint: AnimMontage
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: AnimMontageFactory
+  parent_class: ''
+  asset_class: AnimMontage
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.control.animation_montage.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.control.animation_montage.template_or_existing

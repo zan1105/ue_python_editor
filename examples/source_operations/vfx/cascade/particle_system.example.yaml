@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_VFX_CASCADE_PARTICLE_SYSTEM
+  operation_name: vfx.cascade.particle_system.example
+  description: Template for VFX/Cascade/ParticleSystem.
+  tags:
+  - cascade
+  - example
+  - particle_system
+  - vfx
+  template_key: VFX/Cascade/ParticleSystem
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.cascade.particle_system
+  class: ParticleSystemAction
+asset:
+  domain: VFX
+  family: Cascade
+  type: ParticleSystem
+target:
+  asset_path: /Game/Examples/VFX/Cascade/ParticleSystem/EX_ParticleSystem
+  class_hint: ParticleSystem
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ParticleSystemFactoryNew
+  parent_class: ''
+  asset_class: ParticleSystem
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.cascade.particle_system.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.cascade.particle_system.factory_or_template

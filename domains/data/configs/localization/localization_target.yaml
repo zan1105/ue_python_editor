@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_DATA_LOCALIZATION_LOCALIZATION_TARGET
+  operation_name: data.localization.localization_target.template
+  description: Template for Data/Localization/LocalizationTarget.
+  tags:
+  - data
+  - localization
+  - localization_target
+  template_key: Data/Localization/LocalizationTarget
+  codex_ready: true
+handler:
+  module: domains.data.scripts.localization.localization_target
+  class: LocalizationTargetAction
+asset:
+  domain: Data
+  family: Localization
+  type: LocalizationTarget
+target:
+  asset_path: /Game/Templates/Data/Localization/LocalizationTarget/T_LocalizationTarget
+  class_hint: LocalizationTarget
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: LocalizationTarget
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.localization.localization_target.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.localization.localization_target.template_or_existing

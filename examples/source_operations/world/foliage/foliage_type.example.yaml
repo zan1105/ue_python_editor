@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_FOLIAGE_FOLIAGE_TYPE
+  operation_name: world.foliage.foliage_type.example
+  description: Template for World/Foliage/FoliageType.
+  tags:
+  - example
+  - foliage
+  - foliage_type
+  - world
+  template_key: World/Foliage/FoliageType
+  codex_ready: true
+handler:
+  module: domains.world.scripts.foliage.foliage_type
+  class: FoliageTypeAction
+asset:
+  domain: World
+  family: Foliage
+  type: FoliageType
+target:
+  asset_path: /Game/Examples/World/Foliage/FoliageType/EX_FoliageType
+  class_hint: FoliageType
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: FoliageTypeFactory
+  parent_class: ''
+  asset_class: FoliageType
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.foliage.foliage_type.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.foliage.foliage_type.factory_or_template

@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_CURVE_CURVE_FLOAT
+  operation_name: data.curve.curve_float.example
+  description: Template for Data/Curve/CurveFloat.
+  tags:
+  - curve
+  - curve_float
+  - data
+  - example
+  template_key: Data/Curve/CurveFloat
+  codex_ready: true
+handler:
+  module: domains.data.scripts.curve.curve_float
+  class: CurveFloatAction
+asset:
+  domain: Data
+  family: Curve
+  type: CurveFloat
+target:
+  asset_path: /Game/Examples/Data/Curve/CurveFloat/EX_CurveFloat
+  class_hint: CurveFloat
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: CurveFloatFactory
+  parent_class: ''
+  asset_class: CurveFloat
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.curve.curve_float.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.curve.curve_float.factory_or_template

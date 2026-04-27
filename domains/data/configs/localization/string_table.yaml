@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_DATA_LOCALIZATION_STRING_TABLE
+  operation_name: data.localization.string_table.template
+  description: Template for Data/Localization/StringTable.
+  tags:
+  - data
+  - localization
+  - string_table
+  template_key: Data/Localization/StringTable
+  codex_ready: true
+handler:
+  module: domains.data.scripts.localization.string_table
+  class: StringTableAction
+asset:
+  domain: Data
+  family: Localization
+  type: StringTable
+target:
+  asset_path: /Game/Templates/Data/Localization/StringTable/T_StringTable
+  class_hint: StringTable
+  create_if_missing: true
+strategy:
+  create_strategy: special_string_table
+  factory_hint: StringTableFactory
+  parent_class: ''
+  asset_class: StringTable
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  entries: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.localization.string_table.special_string_table
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.localization.string_table.special_string_table

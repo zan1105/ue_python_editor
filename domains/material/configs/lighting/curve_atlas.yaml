@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MATERIAL_LIGHTING_CURVE_ATLAS
+  operation_name: material.lighting.curve_atlas.template
+  description: Template for Material/Lighting/CurveAtlas.
+  tags:
+  - material
+  - lighting
+  - curve_atlas
+  template_key: Material/Lighting/CurveAtlas
+  codex_ready: true
+handler:
+  module: domains.material.scripts.lighting.curve_atlas
+  class: CurveAtlasAction
+asset:
+  domain: Material
+  family: Lighting
+  type: CurveAtlas
+target:
+  asset_path: /Game/Templates/Material/Lighting/CurveAtlas/T_CurveAtlas
+  class_hint: CurveAtlas
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: CurveAtlas
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.lighting.curve_atlas.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.lighting.curve_atlas.factory_or_template

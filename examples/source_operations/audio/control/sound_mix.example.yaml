@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_CONTROL_SOUND_MIX
+  operation_name: audio.control.sound_mix.example
+  description: Template for Audio/Control/SoundMix.
+  tags:
+  - audio
+  - control
+  - example
+  - sound_mix
+  template_key: Audio/Control/SoundMix
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.control.sound_mix
+  class: SoundMixAction
+asset:
+  domain: Audio
+  family: Control
+  type: SoundMix
+target:
+  asset_path: /Game/Examples/Audio/Control/SoundMix/EX_SoundMix
+  class_hint: SoundMix
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: SoundMix
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.control.sound_mix.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.control.sound_mix.factory_or_template

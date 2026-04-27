@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_CONTROL_ANIMATION_BLUEPRINT
+  operation_name: animation.control.animation_blueprint.template
+  description: Template for Animation/Control/AnimationBlueprint.
+  tags:
+  - animation
+  - control
+  - animation_blueprint
+  template_key: Animation/Control/AnimationBlueprint
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.control.animation_blueprint
+  class: AnimationBlueprintAction
+asset:
+  domain: Animation
+  family: Control
+  type: AnimationBlueprint
+target:
+  asset_path: /Game/Templates/Animation/Control/AnimationBlueprint/T_AnimationBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: AnimInstance
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.control.animation_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.control.animation_blueprint.special_blueprint_class

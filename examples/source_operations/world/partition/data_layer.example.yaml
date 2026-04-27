@@ -1,0 +1,48 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_PARTITION_DATA_LAYER
+  operation_name: world.partition.data_layer.example
+  description: Template for World/Partition/DataLayer.
+  tags:
+  - data_layer
+  - example
+  - partition
+  - world
+  template_key: World/Partition/DataLayer
+  codex_ready: true
+handler:
+  module: domains.world.scripts.partition.data_layer
+  class: DataLayerAction
+asset:
+  domain: World
+  family: Partition
+  type: DataLayer
+target:
+  asset_path: /Game/Examples/World/Partition/DataLayer/EX_DataLayer
+  class_hint: DataLayerAsset
+  create_if_missing: true
+strategy:
+  create_strategy: special_data_layer
+  factory_hint: DataLayerFactory
+  parent_class: ''
+  asset_class: DataLayerAsset
+  template_asset_path: ''
+  notes:
+  - Supports asset mode and instance mode.
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  mode: asset
+  world_asset_path: ''
+  data_layer_name: DataLayer
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.partition.data_layer.special_data_layer
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.partition.data_layer.special_data_layer

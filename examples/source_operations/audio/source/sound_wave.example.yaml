@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_SOURCE_SOUND_WAVE
+  operation_name: audio.source.sound_wave.example
+  description: Template for Audio/Source/SoundWave.
+  tags:
+  - audio
+  - example
+  - sound_wave
+  - source
+  template_key: Audio/Source/SoundWave
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.source.sound_wave
+  class: SoundWaveAction
+asset:
+  domain: Audio
+  family: Source
+  type: SoundWave
+target:
+  asset_path: /Game/Examples/Audio/Source/SoundWave/EX_SoundWave
+  class_hint: SoundWave
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: SoundWave
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: D:/SourceAssets/SoundWave.fbx
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.source.sound_wave.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.source.sound_wave.import_or_existing

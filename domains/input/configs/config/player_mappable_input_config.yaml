@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_INPUT_CONFIG_PLAYER_MAPPABLE_INPUT_CONFIG
+  operation_name: input.config.player_mappable_input_config.template
+  description: Template for Input/Config/PlayerMappableInputConfig.
+  tags:
+  - input
+  - config
+  - player_mappable_input_config
+  template_key: Input/Config/PlayerMappableInputConfig
+  codex_ready: true
+handler:
+  module: domains.input.scripts.config.player_mappable_input_config
+  class: PlayerMappableInputConfigAction
+asset:
+  domain: Input
+  family: Config
+  type: PlayerMappableInputConfig
+target:
+  asset_path: /Game/Templates/Input/Config/PlayerMappableInputConfig/T_PlayerMappableInputConfig
+  class_hint: PlayerMappableInputConfig
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: PlayerMappableInputConfigFactory
+  parent_class: ''
+  asset_class: PlayerMappableInputConfig
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: input.config.player_mappable_input_config.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: input.config.player_mappable_input_config.factory_or_template

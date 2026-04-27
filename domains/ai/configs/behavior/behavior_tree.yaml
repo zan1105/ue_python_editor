@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AI_BEHAVIOR_BEHAVIOR_TREE
+  operation_name: ai.behavior.behavior_tree.template
+  description: Template for AI/Behavior/BehaviorTree.
+  tags:
+  - ai
+  - behavior
+  - behavior_tree
+  template_key: AI/Behavior/BehaviorTree
+  codex_ready: true
+handler:
+  module: domains.ai.scripts.behavior.behavior_tree
+  class: BehaviorTreeAction
+asset:
+  domain: AI
+  family: Behavior
+  type: BehaviorTree
+target:
+  asset_path: /Game/Templates/AI/Behavior/BehaviorTree/T_BehaviorTree
+  class_hint: BehaviorTree
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: BehaviorTree
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ai.behavior.behavior_tree.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ai.behavior.behavior_tree.factory_or_template

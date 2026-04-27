@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AUDIO_CONTROL_SOUND_CLASS
+  operation_name: audio.control.sound_class.template
+  description: Template for Audio/Control/SoundClass.
+  tags:
+  - audio
+  - control
+  - sound_class
+  template_key: Audio/Control/SoundClass
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.control.sound_class
+  class: SoundClassAction
+asset:
+  domain: Audio
+  family: Control
+  type: SoundClass
+target:
+  asset_path: /Game/Templates/Audio/Control/SoundClass/T_SoundClass
+  class_hint: SoundClass
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: SoundClass
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.control.sound_class.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.control.sound_class.factory_or_template

@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_FOLIAGE_PROCEDURAL_FOLIAGE_SPAWNER
+  operation_name: world.foliage.procedural_foliage_spawner.example
+  description: Template for World/Foliage/ProceduralFoliageSpawner.
+  tags:
+  - example
+  - foliage
+  - procedural_foliage_spawner
+  - world
+  template_key: World/Foliage/ProceduralFoliageSpawner
+  codex_ready: true
+handler:
+  module: domains.world.scripts.foliage.procedural_foliage_spawner
+  class: ProceduralFoliageSpawnerAction
+asset:
+  domain: World
+  family: Foliage
+  type: ProceduralFoliageSpawner
+target:
+  asset_path: /Game/Examples/World/Foliage/ProceduralFoliageSpawner/EX_ProceduralFoliageSpawner
+  class_hint: ProceduralFoliageSpawner
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ProceduralFoliageSpawnerFactory
+  parent_class: ''
+  asset_class: ProceduralFoliageSpawner
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.foliage.procedural_foliage_spawner.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.foliage.procedural_foliage_spawner.factory_or_template

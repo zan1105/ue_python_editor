@@ -1,0 +1,46 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_CLASS_PLAYER_STATE_BLUEPRINT
+  operation_name: blueprint.class.player_state_blueprint.example
+  description: Template for Blueprint/Class/PlayerStateBlueprint.
+  tags:
+  - blueprint
+  - class
+  - example
+  - player_state_blueprint
+  template_key: Blueprint/Class/PlayerStateBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.player_state_blueprint
+  class: PlayerStateBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: PlayerStateBlueprint
+target:
+  asset_path: /Game/Examples/Blueprint/Class/PlayerStateBlueprint/EX_PlayerStateBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: PlayerState
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.player_state_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.player_state_blueprint.special_blueprint_class

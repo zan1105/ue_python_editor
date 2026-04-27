@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_PHYSICS_ASSET_PHYSICS_ASSET
+  operation_name: physics.asset.physics_asset.example
+  description: Template for Physics/Asset/PhysicsAsset.
+  tags:
+  - asset
+  - example
+  - physics
+  - physics_asset
+  template_key: Physics/Asset/PhysicsAsset
+  codex_ready: true
+handler:
+  module: domains.physics.scripts.asset.physics_asset
+  class: PhysicsAssetAction
+asset:
+  domain: Physics
+  family: Asset
+  type: PhysicsAsset
+target:
+  asset_path: /Game/Examples/Physics/Asset/PhysicsAsset/EX_PhysicsAsset
+  class_hint: PhysicsAsset
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: PhysicsAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: D:/SourceAssets/PhysicsAsset.fbx
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: physics.asset.physics_asset.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: physics.asset.physics_asset.import_or_existing

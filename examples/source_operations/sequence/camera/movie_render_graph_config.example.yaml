@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_SEQUENCE_CAMERA_MOVIE_RENDER_GRAPH_CONFIG
+  operation_name: sequence.camera.movie_render_graph_config.example
+  description: Template for Sequence/Camera/MovieRenderGraphConfig.
+  tags:
+  - camera
+  - example
+  - movie_render_graph_config
+  - sequence
+  template_key: Sequence/Camera/MovieRenderGraphConfig
+  codex_ready: true
+handler:
+  module: domains.sequence.scripts.camera.movie_render_graph_config
+  class: MovieRenderGraphConfigAction
+asset:
+  domain: Sequence
+  family: Camera
+  type: MovieRenderGraphConfig
+target:
+  asset_path: /Game/Examples/Sequence/Camera/MovieRenderGraphConfig/EX_MovieRenderGraphConfig
+  class_hint: MovieRenderGraphConfig
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: MovieRenderGraphConfig
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: sequence.camera.movie_render_graph_config.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: sequence.camera.movie_render_graph_config.factory_or_template

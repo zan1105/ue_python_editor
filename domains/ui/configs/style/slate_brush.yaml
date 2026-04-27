@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_UI_STYLE_SLATE_BRUSH
+  operation_name: ui.style.slate_brush.template
+  description: Template for UI/Style/SlateBrush.
+  tags:
+  - ui
+  - style
+  - slate_brush
+  template_key: UI/Style/SlateBrush
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.style.slate_brush
+  class: SlateBrushAction
+asset:
+  domain: UI
+  family: Style
+  type: SlateBrush
+target:
+  asset_path: /Game/Templates/UI/Style/SlateBrush/T_SlateBrush
+  class_hint: SlateBrushAsset
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: SlateBrushAssetFactory
+  parent_class: ''
+  asset_class: SlateBrushAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.style.slate_brush.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.style.slate_brush.factory_or_template

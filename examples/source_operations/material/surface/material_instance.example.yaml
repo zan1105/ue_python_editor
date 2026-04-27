@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_MATERIAL_SURFACE_MATERIAL_INSTANCE
+  operation_name: material.surface.material_instance.example
+  description: Template for Material/Surface/MaterialInstance.
+  tags:
+  - example
+  - material
+  - material_instance
+  - surface
+  template_key: Material/Surface/MaterialInstance
+  codex_ready: true
+handler:
+  module: domains.material.scripts.surface.material_instance
+  class: MaterialInstanceAction
+asset:
+  domain: Material
+  family: Surface
+  type: MaterialInstance
+target:
+  asset_path: /Game/Examples/Material/Surface/MaterialInstance/EX_MaterialInstance
+  class_hint: MaterialInstance
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: MaterialInstance
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/MaterialInstance/T_MaterialInstance
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.surface.material_instance.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.surface.material_instance.template_or_existing

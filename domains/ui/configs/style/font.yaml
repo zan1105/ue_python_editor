@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_UI_STYLE_FONT
+  operation_name: ui.style.font.template
+  description: Template for UI/Style/Font.
+  tags:
+  - ui
+  - style
+  - font
+  template_key: UI/Style/Font
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.style.font
+  class: FontAction
+asset:
+  domain: UI
+  family: Style
+  type: Font
+target:
+  asset_path: /Game/Templates/UI/Style/Font/T_Font
+  class_hint: Font
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: FontFileImportFactory
+  parent_class: ''
+  asset_class: Font
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.style.font.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.style.font.import_or_existing

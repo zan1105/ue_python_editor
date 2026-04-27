@@ -1,0 +1,22 @@
+schema:
+  id: ue.task.bundle
+  version: 1.0.0
+
+meta:
+  task_id: TASK_SAMPLE
+  task_name: sample_bundle
+  description: Bundle of YAML operation files.
+  tags: []
+
+ue:
+  project_file: D:/Proj/Game.uproject
+  unreal_editor_cmd: C:/UE/Engine/Binaries/Win64/UnrealEditor-Cmd.exe
+
+operations:
+  - path: ../source_operations/ui/widget/widget_blueprint.example.yaml
+  - path: ../source_operations/data/table/data_table.example.yaml
+  - path: ../source_operations/input/action/input_action.example.yaml
+
+output:
+  merged_json: examples/merged/sample_bundle.merged.json
+  merged_entry: examples/merged/sample_bundle.entry.py

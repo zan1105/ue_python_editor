@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_GRAPH_META_SOUND_SOURCE
+  operation_name: audio.graph.meta_sound_source.example
+  description: Template for Audio/Graph/MetaSoundSource.
+  tags:
+  - audio
+  - example
+  - graph
+  - meta_sound_source
+  template_key: Audio/Graph/MetaSoundSource
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.graph.meta_sound_source
+  class: MetaSoundSourceAction
+asset:
+  domain: Audio
+  family: Graph
+  type: MetaSoundSource
+target:
+  asset_path: /Game/Examples/Audio/Graph/MetaSoundSource/EX_MetaSoundSource
+  class_hint: MetaSoundSource
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: MetaSoundSource
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/MetaSoundSource/T_MetaSoundSource
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.graph.meta_sound_source.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.graph.meta_sound_source.template_or_existing

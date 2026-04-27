@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_SEQUENCE_CAMERA_CAMERA_RIG
+  operation_name: sequence.camera.camera_rig.template
+  description: Template for Sequence/Camera/CameraRig.
+  tags:
+  - sequence
+  - camera
+  - camera_rig
+  template_key: Sequence/Camera/CameraRig
+  codex_ready: true
+handler:
+  module: domains.sequence.scripts.camera.camera_rig
+  class: CameraRigAction
+asset:
+  domain: Sequence
+  family: Camera
+  type: CameraRig
+target:
+  asset_path: /Game/Templates/Sequence/Camera/CameraRig/T_CameraRig
+  class_hint: CameraRig
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: CameraRig
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: sequence.camera.camera_rig.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: sequence.camera.camera_rig.factory_or_template

@@ -1,0 +1,53 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_EDITOR_AUDIT_ASSET_REPORT
+  operation_name: editor.audit.asset_report.template
+  description: Read-only template for Editor/Audit/AssetReport.
+  tags:
+  - editor
+  - audit
+  - report
+  template_key: Editor/Audit/AssetReport
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.audit.asset_report
+  class: AssetReportAction
+asset:
+  domain: Editor
+  family: Audit
+  type: AssetReport
+target:
+  asset_path: /Game
+  class_hint: ''
+  create_if_missing: false
+strategy:
+  create_strategy: special_asset_report
+  factory_hint: ''
+  parent_class: ''
+  asset_class: ''
+  template_asset_path: ''
+  notes:
+  - Read-only asset inventory and property-export operation.
+params:
+  reports:
+  - report_id: example_inventory
+    package_paths:
+    - /Game
+    recursive: true
+    class_names: []
+    include_asset_registry_tags:
+    - ParentClass
+    - GeneratedClass
+    include_properties: []
+    include_referencers: false
+    include_dependencies: false
+    output_file: Saved/Logs/PIE/example_asset_report.json
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.audit.asset_report.special_asset_report
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.audit.asset_report.special_asset_report

@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AI_NAVIGATION_NAVIGATION_QUERY_FILTER
+  operation_name: ai.navigation.navigation_query_filter.template
+  description: Template for AI/Navigation/NavigationQueryFilter.
+  tags:
+  - ai
+  - navigation
+  - navigation_query_filter
+  template_key: AI/Navigation/NavigationQueryFilter
+  codex_ready: true
+handler:
+  module: domains.ai.scripts.navigation.navigation_query_filter
+  class: NavigationQueryFilterAction
+asset:
+  domain: AI
+  family: Navigation
+  type: NavigationQueryFilter
+target:
+  asset_path: /Game/Templates/AI/Navigation/NavigationQueryFilter/T_NavigationQueryFilter
+  class_hint: NavigationQueryFilter
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: NavigationQueryFilter
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ai.navigation.navigation_query_filter.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ai.navigation.navigation_query_filter.factory_or_template

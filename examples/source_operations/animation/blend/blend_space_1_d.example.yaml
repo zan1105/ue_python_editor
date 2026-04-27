@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_ANIMATION_BLEND_BLEND_SPACE_1_D
+  operation_name: animation.blend.blend_space_1_d.example
+  description: Template for Animation/Blend/BlendSpace1D.
+  tags:
+  - animation
+  - blend
+  - blend_space_1_d
+  - example
+  template_key: Animation/Blend/BlendSpace1D
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.blend.blend_space_1_d
+  class: BlendSpace1DAction
+asset:
+  domain: Animation
+  family: Blend
+  type: BlendSpace1D
+target:
+  asset_path: /Game/Examples/Animation/Blend/BlendSpace1D/EX_BlendSpace1D
+  class_hint: BlendSpace1D
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: BlendSpace1D
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/BlendSpace1D/T_BlendSpace1D
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.blend.blend_space_1_d.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.blend.blend_space_1_d.template_or_existing

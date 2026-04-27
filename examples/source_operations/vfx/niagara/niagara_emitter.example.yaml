@@ -1,0 +1,59 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_VFX_NIAGARA_NIAGARA_EMITTER
+  operation_name: vfx.niagara.niagara_emitter.example
+  description: Example standalone Niagara emitter creation from a reusable template source.
+  tags:
+  - example
+  - niagara
+  - niagara_emitter
+  - vfx
+  template_key: VFX/Niagara/NiagaraEmitter
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_emitter
+  class: NiagaraEmitterAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraEmitter
+target:
+  asset_path: /Game/Examples/VFX/Niagara/NiagaraEmitter/EX_NiagaraBurstEmitter
+  class_hint: NiagaraEmitter
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraEmitterFactoryNew
+  parent_class: ''
+  asset_class: NiagaraEmitter
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  factory_properties:
+    emitter_to_copy:
+      __type: asset
+      asset_path: /Niagara/DefaultAssets/Templates/Emitters/SimpleSpriteBurst
+    b_add_default_modules_and_renderers_to_empty_emitter: true
+  niagara_emitter:
+    custom_python: |
+      # Standalone emitters use custom Python for advanced edits.
+      # Available names: unreal, ue_ops, asset, recipe.
+      result = {
+        "emitter": asset.get_name(),
+      }
+  custom_python: |
+    result = {
+      "created": asset.get_name(),
+    }
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_emitter.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_emitter.factory_or_template

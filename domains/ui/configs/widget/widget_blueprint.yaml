@@ -1,0 +1,90 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_UI_WIDGET_WIDGET_BLUEPRINT
+  operation_name: ui.widget.widget_blueprint.template
+  description: Template for UI/Widget/WidgetBlueprint.
+  tags:
+  - ui
+  - widget
+  - widget_blueprint
+  template_key: UI/Widget/WidgetBlueprint
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.widget.widget_blueprint
+  class: WidgetBlueprintAction
+asset:
+  domain: UI
+  family: Widget
+  type: WidgetBlueprint
+target:
+  asset_path: /Game/Templates/UI/Widget/WidgetBlueprint/T_WidgetBlueprint
+  class_hint: WidgetBlueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_widget_blueprint
+  factory_hint: WidgetBlueprintFactory
+  parent_class: UserWidget
+  asset_class: WidgetBlueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  enforce_english_widget_names: true
+  clear_widget_tree:
+    enabled: false
+    clear_named_slot_bindings: true
+  widget_renames: []
+  root_layout_bridge:
+    enabled: false
+    root_name: RootCanvas
+    root_widget_class: CanvasPanel
+    container_widget_class: CommonActivatableWidgetStack
+    container_parent: RootCanvas
+    container_names:
+    - GameLayerContainer
+    - MenuLayerContainer
+    - ModalLayerContainer
+    - OverlayLayerContainer
+    - DebugLayerContainer
+    ensure_variables: true
+    container_props: {}
+  page_widget_bridge:
+    enabled: false
+    root_name: RootCanvas
+    root_widget_class: CanvasPanel
+    ensure_variables: true
+    ensure_content_root: true
+    content_name: ContentRoot
+    content_widget_class: VerticalBox
+    content_parent: RootCanvas
+    content_props: {}
+    ensure_action_row: false
+    action_name: ActionRow
+    action_widget_class: HorizontalBox
+    action_parent: RootCanvas
+    action_props: {}
+    named_widgets: []
+  widget_tree:
+    root:
+      name: RootCanvas
+      widget_class: CanvasPanel
+      props: {}
+    children: []
+  widget_tree_add_fallback:
+    use_existing_root_for_empty_parent: true
+    existing_root_name_candidates:
+    - RootCanvas
+    - Root
+  bindings: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.widget.widget_blueprint.special_widget_blueprint
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.widget.widget_blueprint.special_widget_blueprint

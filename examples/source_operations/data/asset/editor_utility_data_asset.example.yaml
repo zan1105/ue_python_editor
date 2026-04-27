@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_ASSET_EDITOR_UTILITY_DATA_ASSET
+  operation_name: data.asset.editor_utility_data_asset.example
+  description: Template for Data/Asset/EditorUtilityDataAsset.
+  tags:
+  - asset
+  - data
+  - editor_utility_data_asset
+  - example
+  template_key: Data/Asset/EditorUtilityDataAsset
+  codex_ready: true
+handler:
+  module: domains.data.scripts.asset.editor_utility_data_asset
+  class: EditorUtilityDataAssetAction
+asset:
+  domain: Data
+  family: Asset
+  type: EditorUtilityDataAsset
+target:
+  asset_path: /Game/Examples/Data/Asset/EditorUtilityDataAsset/EX_EditorUtilityDataAsset
+  class_hint: EditorUtilityDataAsset
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: EditorUtilityDataAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/EditorUtilityDataAsset/T_EditorUtilityDataAsset
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.asset.editor_utility_data_asset.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.asset.editor_utility_data_asset.template_or_existing

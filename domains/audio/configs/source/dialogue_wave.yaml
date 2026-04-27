@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AUDIO_SOURCE_DIALOGUE_WAVE
+  operation_name: audio.source.dialogue_wave.template
+  description: Template for Audio/Source/DialogueWave.
+  tags:
+  - audio
+  - source
+  - dialogue_wave
+  template_key: Audio/Source/DialogueWave
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.source.dialogue_wave
+  class: DialogueWaveAction
+asset:
+  domain: Audio
+  family: Source
+  type: DialogueWave
+target:
+  asset_path: /Game/Templates/Audio/Source/DialogueWave/T_DialogueWave
+  class_hint: DialogueWave
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: DialogueWave
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.source.dialogue_wave.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.source.dialogue_wave.factory_or_template

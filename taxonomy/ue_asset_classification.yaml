@@ -1,0 +1,193 @@
+UEAssetClassification:
+  World:
+    Level:
+      - Map
+    Partition:
+      - DataLayer
+      - HLODLayer
+    Landscape:
+      - LandscapeLayerInfo
+      - LandscapeGrassType
+    Foliage:
+      - FoliageType
+      - ProceduralFoliageSpawner
+    Environment:
+      - WaterWavesAsset
+      - PCGGraph
+
+  Mesh:
+    StaticMesh:
+      - StaticMesh
+    Skeletal:
+      - SkeletalMesh
+      - Skeleton
+
+  Material:
+    Surface:
+      - Material
+      - MaterialInstance
+      - MaterialFunction
+      - MaterialParameterCollection
+    Texture:
+      - Texture2D
+      - TextureCube
+      - RenderTarget
+      - VirtualTexture
+    Lighting:
+      - IESProfile
+      - CurveAtlas
+
+  Animation:
+    Sequence:
+      - AnimationSequence
+      - AnimationComposite
+      - AnimationStreamable
+    Blend:
+      - BlendSpace1D
+      - BlendSpace
+      - AimOffset1D
+      - AimOffset
+    Control:
+      - AnimationBlueprint
+      - AnimationMontage
+      - PoseAsset
+    Retarget:
+      - IKRig
+      - IKRetargeter
+
+  Audio:
+    Source:
+      - SoundWave
+      - DialogueWave
+      - AudioBus
+    Graph:
+      - SoundCue
+      - MetaSoundSource
+      - MetaSoundPatch
+      - MetaSoundPreset
+    Control:
+      - SoundClass
+      - SoundMix
+      - Attenuation
+      - ReverbEffect
+      - Submix
+      - AudioModulationParameter
+      - AudioControlBus
+
+  VFX:
+    Niagara:
+      - NiagaraSystem
+      - NiagaraEmitter
+      - NiagaraScript
+      - NiagaraParameterCollection
+    Cascade:
+      - ParticleSystem
+
+  Blueprint:
+    Class:
+      - ActorBlueprint
+      - PawnBlueprint
+      - CharacterBlueprint
+      - ComponentBlueprint
+      - ActorComponentBlueprint
+      - SceneComponentBlueprint
+      - FunctionLibraryBlueprint
+      - GameModeBlueprint
+      - GameStateBlueprint
+      - PlayerControllerBlueprint
+      - PlayerStateBlueprint
+      - HUDBlueprint
+      - GameInstanceBlueprint
+    Type:
+      - BlueprintInterface
+      - Enumeration
+      - Structure
+
+  UI:
+    Widget:
+      - WidgetBlueprint
+      - EditorUtilityWidget
+      - CommonUIWidget
+    Style:
+      - SlateBrush
+      - SlateWidgetStyle
+      - Font
+
+  Data:
+    Asset:
+      - DataAsset
+      - PrimaryDataAsset
+      - EditorUtilityDataAsset
+    Table:
+      - DataTable
+      - CurveTable
+      - CompositeDataTable
+    Curve:
+      - CurveFloat
+      - CurveVector
+      - CurveLinearColor
+    Tag:
+      - GameplayTagTable
+      - GameplayTagRedirectTable
+    Localization:
+      - StringTable
+      - LocalizationTarget
+
+  Sequence:
+    Asset:
+      - LevelSequence
+      - TemplateSequence
+      - ActorSequence
+      - CameraAnimationSequence
+    Camera:
+      - CameraRig
+      - CameraShakeBase
+      - MoviePipelineConfig
+      - MovieRenderGraphConfig
+
+  Physics:
+    Asset:
+      - PhysicsAsset
+      - PhysicalMaterial
+      - ChaosCacheCollection
+    Cloth:
+      - ClothAsset
+      - ClothConfig
+    Destruction:
+      - GeometryCollection
+      - ChaosSolverSettings
+
+  AI:
+    Behavior:
+      - BehaviorTree
+      - BlackboardData
+      - EnvironmentQuery
+    Navigation:
+      - NavArea
+      - NavigationQueryFilter
+      - SmartObjectDefinition
+    State:
+      - StateTree
+      - StateTreeSchema
+
+  Input:
+    Action:
+      - InputAction
+    Mapping:
+      - InputMappingContext
+    Config:
+      - PlayerMappableInputConfig
+
+  Editor:
+    Audit:
+      - AssetReport
+    Utility:
+      - EditorUtilityBlueprint
+      - Blutility
+    Import:
+      - AssetImportData
+      - ReimportData
+    Automation:
+      - PythonScript
+      - AutomationTestAsset
+      - ToolMenuProfile

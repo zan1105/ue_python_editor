@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_LEVEL_MAP
+  operation_name: world.level.map.example
+  description: Template for World/Level/Map.
+  tags:
+  - example
+  - level
+  - map
+  - world
+  template_key: World/Level/Map
+  codex_ready: true
+handler:
+  module: domains.world.scripts.level.map
+  class: MapAction
+asset:
+  domain: World
+  family: Level
+  type: Map
+target:
+  asset_path: /Game/Examples/World/Level/Map/EX_Map
+  class_hint: World
+  create_if_missing: true
+strategy:
+  create_strategy: special_world_map
+  factory_hint: ''
+  parent_class: ''
+  asset_class: World
+  template_asset_path: ''
+  notes:
+  - Uses LevelEditorSubsystem for map creation/loading.
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.level.map.special_world_map
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.level.map.special_world_map

@@ -1,0 +1,48 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_TABLE_COMPOSITE_DATA_TABLE
+  operation_name: data.table.composite_data_table.example
+  description: Template for Data/Table/CompositeDataTable.
+  tags:
+  - composite_data_table
+  - data
+  - example
+  - table
+  template_key: Data/Table/CompositeDataTable
+  codex_ready: true
+handler:
+  module: domains.data.scripts.table.composite_data_table
+  class: CompositeDataTableAction
+asset:
+  domain: Data
+  family: Table
+  type: CompositeDataTable
+target:
+  asset_path: /Game/Examples/Data/Table/CompositeDataTable/EX_CompositeDataTable
+  class_hint: CompositeDataTable
+  create_if_missing: true
+strategy:
+  create_strategy: special_data_table
+  factory_hint: CompositeDataTableFactory
+  parent_class: ''
+  asset_class: CompositeDataTable
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  table_mode: composite
+  source:
+    json_file: ''
+    csv_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.table.composite_data_table.special_data_table
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.table.composite_data_table.special_data_table

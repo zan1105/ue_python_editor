@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>unreal.WidgetBlueprint — Unreal Python 5.7 (Experimental) documentation</title>
+<link href="../_static/pygments.css?v=03e43079&amp;application_version=5.7" rel="stylesheet" type="text/css"/>
+<link href="../_static/ue_api.css?v=ff563fc6&amp;application_version=5.7" rel="stylesheet" type="text/css"/>
+<script src="../_static/documentation_options.js?v=4b282ba4&amp;application_version=5.7"></script>
+<script src="../_static/doctools.js?v=9bcbadda&amp;application_version=5.7"></script>
+<script src="../_static/sphinx_highlight.js?v=dc90522c&amp;application_version=5.7"></script>
+<link href="../genindex.html?application_version=5.7" rel="index" title="Index"/>
+<link href="../search.html?application_version=5.7" rel="search" title="Search"/>
+<link href="WidgetBlueprintFactory.html?application_version=5.7" rel="next" title="unreal.WidgetBlueprintFactory"/>
+<link href="WidgetAnimationPlayCallbackProxy.html?application_version=5.7" rel="prev" title="unreal.WidgetAnimationPlayCallbackProxy"/>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&uj=true" async defer></script></head><body>
+<script>window.__tracking_base = 'https://tracking.epicgames.com';</script>
+<script async="" src="https://tracking.epicgames.com/tracking.js"></script>
+<div id="head"></div>
+<script>
+$(document).ready(function () {
+    $.ajax({
+        url: "https://www.unrealengine.com/epic-games-header?useServerUrl=true&lang=en-US",
+        context: document.body
+    }).done(function (data) {
+        $("#head").html(data);
+    }).fail(function( jqXHR, textStatus, errorThrown ) {
+	});
+});
+
+window._egNavAfterConfigSet = function() {
+	_epicGamesNav.hideSignIn = true;
+	_epicGamesNav.hideLocale = true;
+};
+</script>
+<div aria-label="Related" class="related" role="navigation">
+<h3>Navigation</h3>
+<ul>
+<li class="right" style="margin-right: 10px">
+<a accesskey="I" href="../genindex.html?application_version=5.7" title="General Index">index</a></li>
+<li class="right">
+<a accesskey="N" href="WidgetBlueprintFactory.html?application_version=5.7" title="unreal.WidgetBlueprintFactory">next</a> |</li>
+<li class="right">
+<a accesskey="P" href="WidgetAnimationPlayCallbackProxy.html?application_version=5.7" title="unreal.WidgetAnimationPlayCallbackProxy">previous</a> |</li>
+<li class="nav-item nav-item-0"><a href="../index.html?application_version=5.7">Unreal Python 5.7 (Experimental) documentation</a> »</li>
+<li class="nav-item nav-item-this"><a href="?application_version=5.7"><code class="docutils literal notranslate"><span class="pre">unreal.WidgetBlueprint</span></code></a></li>
+</ul>
+</div>
+<div class="document">
+<div class="documentwrapper">
+<div class="bodywrapper">
+<div class="body" role="main">
+<section id="unreal-widgetblueprint">
+<h1><code class="docutils literal notranslate"><span class="pre">unreal.WidgetBlueprint</span></code><a class="headerlink" href="?application_version=5.7#unreal-widgetblueprint" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="unreal.WidgetBlueprint">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">unreal.</span></span><span class="sig-name descname"><span class="pre">WidgetBlueprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><span class="pre">Object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/2/library/constants.html#None" title="(in Python v2.7)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Name.html?application_version=5.7#unreal.Name" title="unreal.Name"><span class="pre">Name</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'None'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="?application_version=5.7#unreal.WidgetBlueprint" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="BaseWidgetBlueprint.html?application_version=5.7#unreal.BaseWidgetBlueprint" title="unreal.BaseWidgetBlueprint"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseWidgetBlueprint</span></code></a></p>
+<p>The widget blueprint enables extending UUserWidget the user extensible UWidget.</p>
+<p><strong>C++ Source:</strong></p>
+<ul class="simple">
+<li><p><strong>Module</strong>: UMGEditor</p></li>
+<li><p><strong>File</strong>: WidgetBlueprint.h</p></li>
+</ul>
+<p><strong>Editor Properties:</strong> (see get_editor_property/set_editor_property)</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blueprint_category</span></code> (str):  [Read-Write] The category of the Blueprint, used to organize this Blueprint class when displayed in palette windows</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blueprint_description</span></code> (str):  [Read-Write] Shows up in the content browser tooltip when the blueprint is hovered</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blueprint_display_name</span></code> (str):  [Read-Write] Overrides the BP’s display name in the editor UI</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blueprint_namespace</span></code> (str):  [Read-Write] The namespace of this blueprint (if set, the Blueprint will be treated differently for the context menu)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">can_call_initialized_without_player_context</span></code> (bool):  [Read-Write] Determines whether this widget blueprint can be initialized without
+a valid player context (PlayerController, etc.).
+Required to be true for use with UMG Widget Preview.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_mode</span></code> (BlueprintCompileMode):  [Read-Write] The mode that will be used when compiling this class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deprecate</span></code> (bool):  [Read-Write] Deprecates the Blueprint, marking the generated class with the CLASS_Deprecated flag</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generate_abstract_class</span></code> (bool):  [Read-Write] Whether or not this blueprint’s class is a abstract class or not.  Should set CLASS_Abstract in the KismetCompiler.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generate_const_class</span></code> (bool):  [Read-Write] Whether or not this blueprint’s class is a const class or not.  Should set CLASS_Const in the KismetCompiler.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hide_categories</span></code> (Array[str]):  [Read-Write] Additional HideCategories. These are added to HideCategories from parent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_construction_script_in_sequencer</span></code> (bool):  [Read-Write] whether or not you want to continuously rerun the construction script for an actor in sequencer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_construction_script_on_drag</span></code> (bool):  [Read-Write] whether or not you want to continuously rerun the construction script for an actor as you drag it in the editor, or only when the drag operation is complete</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">should_cook_property_guids_value</span></code> (ShouldCookBlueprintPropertyGuids):  [Read-Write] Whether to include the property GUIDs for the generated class in a cooked build.
+note: This option may slightly increase memory usage in a cooked build, but can avoid needing to add CoreRedirect data for Blueprint classes stored within SaveGame archives.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">thumbnail_custom_size</span></code> (Vector2D):  [Read-Write]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">thumbnail_image</span></code> (Texture2D):  [Read-Write]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">thumbnail_info</span></code> (ThumbnailInfo):  [Read-Only] Information for thumbnail rendering</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">thumbnail_size_mode</span></code> (ThumbnailPreviewSizeMode):  [Read-Write]</p></li>
+</ul>
+</dd></dl>
+</section>
+<div class="clearer"></div>
+</div>
+</div>
+</div>
+<div aria-label="Main" class="sphinxsidebar" role="navigation">
+<div class="sphinxsidebarwrapper">
+<div>
+<h3><a href="../index.html?application_version=5.7">Table of Contents</a></h3>
+<ul>
+<li><a class="reference internal" href="?application_version=5.7#"><code class="docutils literal notranslate"><span class="pre">unreal.WidgetBlueprint</span></code></a><ul>
+<li><a class="reference internal" href="?application_version=5.7#unreal.WidgetBlueprint"><code class="docutils literal notranslate"><span class="pre">WidgetBlueprint</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<h4>Previous topic</h4>
+<p class="topless"><a href="WidgetAnimationPlayCallbackProxy.html?application_version=5.7" title="previous chapter"><code class="docutils literal notranslate"><span class="pre">unreal.WidgetAnimationPlayCallbackProxy</span></code></a></p>
+</div>
+<div>
+<h4>Next topic</h4>
+<p class="topless"><a href="WidgetBlueprintFactory.html?application_version=5.7" title="next chapter"><code class="docutils literal notranslate"><span class="pre">unreal.WidgetBlueprintFactory</span></code></a></p>
+</div>
+<search id="searchbox" role="search" style="display: none">
+<h3 id="searchlabel">Quick search</h3>
+<div class="searchformwrapper">
+<form action="../search.html" class="search" method="get">
+<input aria-labelledby="searchlabel" autocapitalize="off" autocomplete="off" autocorrect="off" name="q" spellcheck="false" type="text"/>
+<input type="submit" value="Go"/>
+<input name="application_version" type="hidden" value="5.7"/></form>
+</div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+</div>
+</div>
+<div class="clearer"></div>
+</div>
+<div aria-label="Related" class="related" role="navigation">
+<h3>Navigation</h3>
+<ul>
+<li class="right" style="margin-right: 10px">
+<a href="../genindex.html?application_version=5.7" title="General Index">index</a></li>
+<li class="right">
+<a href="WidgetBlueprintFactory.html?application_version=5.7" title="unreal.WidgetBlueprintFactory">next</a> |</li>
+<li class="right">
+<a href="WidgetAnimationPlayCallbackProxy.html?application_version=5.7" title="unreal.WidgetAnimationPlayCallbackProxy">previous</a> |</li>
+<li class="nav-item nav-item-0"><a href="../index.html?application_version=5.7">Unreal Python 5.7 (Experimental) documentation</a> »</li>
+<li class="nav-item nav-item-this"><a href="?application_version=5.7"><code class="docutils literal notranslate"><span class="pre">unreal.WidgetBlueprint</span></code></a></li>
+</ul>
+</div>
+<div class="footer" role="contentinfo">
+    © Copyright ©, Epic Games, Inc. All rights reserved. Unreal and its logo are Epic’s trademarks or registered trademarks in the US and elsewhere.
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eacf8c2ab430067',t:'MTc3NTk0MTc2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

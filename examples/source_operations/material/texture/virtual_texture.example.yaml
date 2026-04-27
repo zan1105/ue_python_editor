@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_MATERIAL_TEXTURE_VIRTUAL_TEXTURE
+  operation_name: material.texture.virtual_texture.example
+  description: Template for Material/Texture/VirtualTexture.
+  tags:
+  - example
+  - material
+  - texture
+  - virtual_texture
+  template_key: Material/Texture/VirtualTexture
+  codex_ready: true
+handler:
+  module: domains.material.scripts.texture.virtual_texture
+  class: VirtualTextureAction
+asset:
+  domain: Material
+  family: Texture
+  type: VirtualTexture
+target:
+  asset_path: /Game/Examples/Material/Texture/VirtualTexture/EX_VirtualTexture
+  class_hint: VirtualTexture
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: VirtualTexture
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: D:/SourceAssets/VirtualTexture.fbx
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.texture.virtual_texture.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.texture.virtual_texture.import_or_existing

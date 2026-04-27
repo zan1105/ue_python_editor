@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_RETARGET_IK_RIG
+  operation_name: animation.retarget.ik_rig.template
+  description: Template for Animation/Retarget/IKRig.
+  tags:
+  - animation
+  - retarget
+  - ik_rig
+  template_key: Animation/Retarget/IKRig
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.retarget.ik_rig
+  class: IkRigAction
+asset:
+  domain: Animation
+  family: Retarget
+  type: IKRig
+target:
+  asset_path: /Game/Templates/Animation/Retarget/IKRig/T_IKRig
+  class_hint: IKRigDefinition
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: IKRigDefinitionFactory
+  parent_class: ''
+  asset_class: IKRigDefinition
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.retarget.ik_rig.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.retarget.ik_rig.template_or_existing

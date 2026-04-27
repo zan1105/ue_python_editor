@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_PHYSICS_ASSET_PHYSICAL_MATERIAL
+  operation_name: physics.asset.physical_material.example
+  description: Template for Physics/Asset/PhysicalMaterial.
+  tags:
+  - asset
+  - example
+  - physical_material
+  - physics
+  template_key: Physics/Asset/PhysicalMaterial
+  codex_ready: true
+handler:
+  module: domains.physics.scripts.asset.physical_material
+  class: PhysicalMaterialAction
+asset:
+  domain: Physics
+  family: Asset
+  type: PhysicalMaterial
+target:
+  asset_path: /Game/Examples/Physics/Asset/PhysicalMaterial/EX_PhysicalMaterial
+  class_hint: PhysicalMaterial
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: PhysicalMaterial
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: physics.asset.physical_material.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: physics.asset.physical_material.factory_or_template

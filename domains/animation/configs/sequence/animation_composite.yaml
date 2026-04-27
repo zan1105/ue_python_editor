@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_SEQUENCE_ANIMATION_COMPOSITE
+  operation_name: animation.sequence.animation_composite.template
+  description: Template for Animation/Sequence/AnimationComposite.
+  tags:
+  - animation
+  - sequence
+  - animation_composite
+  template_key: Animation/Sequence/AnimationComposite
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.sequence.animation_composite
+  class: AnimationCompositeAction
+asset:
+  domain: Animation
+  family: Sequence
+  type: AnimationComposite
+target:
+  asset_path: /Game/Templates/Animation/Sequence/AnimationComposite/T_AnimationComposite
+  class_hint: AnimComposite
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: AnimCompositeFactory
+  parent_class: ''
+  asset_class: AnimComposite
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.sequence.animation_composite.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.sequence.animation_composite.template_or_existing

@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_VFX_NIAGARA_NIAGARA_SCRIPT
+  operation_name: vfx.niagara.niagara_script.template
+  description: Template for VFX/Niagara/NiagaraScript.
+  tags:
+  - vfx
+  - niagara
+  - niagara_script
+  template_key: VFX/Niagara/NiagaraScript
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_script
+  class: NiagaraScriptAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraScript
+target:
+  asset_path: /Game/Templates/VFX/Niagara/NiagaraScript/T_NiagaraScript
+  class_hint: NiagaraScript
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraScriptFactoryNew
+  parent_class: ''
+  asset_class: NiagaraScript
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_script.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_script.factory_or_template

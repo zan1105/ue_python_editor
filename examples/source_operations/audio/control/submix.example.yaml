@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_CONTROL_SUBMIX
+  operation_name: audio.control.submix.example
+  description: Template for Audio/Control/Submix.
+  tags:
+  - audio
+  - control
+  - example
+  - submix
+  template_key: Audio/Control/Submix
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.control.submix
+  class: SubmixAction
+asset:
+  domain: Audio
+  family: Control
+  type: Submix
+target:
+  asset_path: /Game/Examples/Audio/Control/Submix/EX_Submix
+  class_hint: Submix
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: Submix
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.control.submix.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.control.submix.factory_or_template

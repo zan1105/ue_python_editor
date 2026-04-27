@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_WORLD_LANDSCAPE_LANDSCAPE_GRASS_TYPE
+  operation_name: world.landscape.landscape_grass_type.template
+  description: Template for World/Landscape/LandscapeGrassType.
+  tags:
+  - world
+  - landscape
+  - landscape_grass_type
+  template_key: World/Landscape/LandscapeGrassType
+  codex_ready: true
+handler:
+  module: domains.world.scripts.landscape.landscape_grass_type
+  class: LandscapeGrassTypeAction
+asset:
+  domain: World
+  family: Landscape
+  type: LandscapeGrassType
+target:
+  asset_path: /Game/Templates/World/Landscape/LandscapeGrassType/T_LandscapeGrassType
+  class_hint: LandscapeGrassType
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: LandscapeGrassTypeFactory
+  parent_class: ''
+  asset_class: LandscapeGrassType
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.landscape.landscape_grass_type.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.landscape.landscape_grass_type.factory_or_template

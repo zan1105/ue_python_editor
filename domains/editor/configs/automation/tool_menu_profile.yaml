@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_EDITOR_AUTOMATION_TOOL_MENU_PROFILE
+  operation_name: editor.automation.tool_menu_profile.template
+  description: Template for Editor/Automation/ToolMenuProfile.
+  tags:
+  - editor
+  - automation
+  - tool_menu_profile
+  template_key: Editor/Automation/ToolMenuProfile
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.automation.tool_menu_profile
+  class: ToolMenuProfileAction
+asset:
+  domain: Editor
+  family: Automation
+  type: ToolMenuProfile
+target:
+  asset_path: /Game/Templates/Editor/Automation/ToolMenuProfile/T_ToolMenuProfile
+  class_hint: ToolMenuProfile
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: ToolMenuProfile
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.automation.tool_menu_profile.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.automation.tool_menu_profile.template_or_existing

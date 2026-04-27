@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_WORLD_ENVIRONMENT_WATER_WAVES_ASSET
+  operation_name: world.environment.water_waves_asset.template
+  description: Template for World/Environment/WaterWavesAsset.
+  tags:
+  - world
+  - environment
+  - water_waves_asset
+  template_key: World/Environment/WaterWavesAsset
+  codex_ready: true
+handler:
+  module: domains.world.scripts.environment.water_waves_asset
+  class: WaterWavesAssetAction
+asset:
+  domain: World
+  family: Environment
+  type: WaterWavesAsset
+target:
+  asset_path: /Game/Templates/World/Environment/WaterWavesAsset/T_WaterWavesAsset
+  class_hint: WaterWavesAsset
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: WaterWavesAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.environment.water_waves_asset.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.environment.water_waves_asset.factory_or_template

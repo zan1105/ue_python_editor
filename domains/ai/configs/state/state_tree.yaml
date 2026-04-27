@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AI_STATE_STATE_TREE
+  operation_name: ai.state.state_tree.template
+  description: Template for AI/State/StateTree.
+  tags:
+  - ai
+  - state
+  - state_tree
+  template_key: AI/State/StateTree
+  codex_ready: true
+handler:
+  module: domains.ai.scripts.state.state_tree
+  class: StateTreeAction
+asset:
+  domain: AI
+  family: State
+  type: StateTree
+target:
+  asset_path: /Game/Templates/AI/State/StateTree/T_StateTree
+  class_hint: StateTree
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: StateTree
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ai.state.state_tree.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ai.state.state_tree.factory_or_template

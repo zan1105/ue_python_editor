@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_EDITOR_IMPORT_ASSET_IMPORT_DATA
+  operation_name: editor.import.asset_import_data.example
+  description: Template for Editor/Import/AssetImportData.
+  tags:
+  - asset_import_data
+  - editor
+  - example
+  - import
+  template_key: Editor/Import/AssetImportData
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.import.asset_import_data
+  class: AssetImportDataAction
+asset:
+  domain: Editor
+  family: Import
+  type: AssetImportData
+target:
+  asset_path: /Game/Examples/Editor/Import/AssetImportData/EX_AssetImportData
+  class_hint: AssetImportData
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: AssetImportData
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/AssetImportData/T_AssetImportData
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.import.asset_import_data.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.import.asset_import_data.template_or_existing

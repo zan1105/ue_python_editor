@@ -1,0 +1,46 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_SEQUENCE_ANIMATION_SEQUENCE
+  operation_name: animation.sequence.animation_sequence.template
+  description: Template for Animation/Sequence/AnimationSequence.
+  tags:
+  - animation
+  - sequence
+  - animation_sequence
+  template_key: Animation/Sequence/AnimationSequence
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.sequence.animation_sequence
+  class: AnimationSequenceAction
+asset:
+  domain: Animation
+  family: Sequence
+  type: AnimationSequence
+target:
+  asset_path: /Game/Templates/Animation/Sequence/AnimationSequence/T_AnimationSequence
+  class_hint: AnimSequence
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: AnimSequenceFactory
+  parent_class: ''
+  asset_class: AnimSequence
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.sequence.animation_sequence.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.sequence.animation_sequence.import_or_existing

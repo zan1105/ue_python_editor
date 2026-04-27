@@ -1,0 +1,381 @@
+strategies:
+  special_world_map:
+  - domain: World
+    family: Level
+    type: Map
+  special_data_layer:
+  - domain: World
+    family: Partition
+    type: DataLayer
+  factory_or_template:
+  - domain: World
+    family: Partition
+    type: HLODLayer
+  - domain: World
+    family: Landscape
+    type: LandscapeLayerInfo
+  - domain: World
+    family: Landscape
+    type: LandscapeGrassType
+  - domain: World
+    family: Foliage
+    type: FoliageType
+  - domain: World
+    family: Foliage
+    type: ProceduralFoliageSpawner
+  - domain: World
+    family: Environment
+    type: WaterWavesAsset
+  - domain: World
+    family: Environment
+    type: PCGGraph
+  - domain: Mesh
+    family: Skeletal
+    type: Skeleton
+  - domain: Material
+    family: Surface
+    type: Material
+  - domain: Material
+    family: Surface
+    type: MaterialFunction
+  - domain: Material
+    family: Surface
+    type: MaterialParameterCollection
+  - domain: Material
+    family: Texture
+    type: RenderTarget
+  - domain: Material
+    family: Lighting
+    type: IESProfile
+  - domain: Material
+    family: Lighting
+    type: CurveAtlas
+  - domain: Audio
+    family: Source
+    type: DialogueWave
+  - domain: Audio
+    family: Source
+    type: AudioBus
+  - domain: Audio
+    family: Graph
+    type: SoundCue
+  - domain: Audio
+    family: Control
+    type: SoundClass
+  - domain: Audio
+    family: Control
+    type: SoundMix
+  - domain: Audio
+    family: Control
+    type: Attenuation
+  - domain: Audio
+    family: Control
+    type: ReverbEffect
+  - domain: Audio
+    family: Control
+    type: Submix
+  - domain: Audio
+    family: Control
+    type: AudioModulationParameter
+  - domain: Audio
+    family: Control
+    type: AudioControlBus
+  - domain: VFX
+    family: Niagara
+    type: NiagaraSystem
+  - domain: VFX
+    family: Niagara
+    type: NiagaraEmitter
+  - domain: VFX
+    family: Niagara
+    type: NiagaraScript
+  - domain: VFX
+    family: Niagara
+    type: NiagaraParameterCollection
+  - domain: VFX
+    family: Cascade
+    type: ParticleSystem
+  - domain: UI
+    family: Style
+    type: SlateBrush
+  - domain: UI
+    family: Style
+    type: SlateWidgetStyle
+  - domain: Data
+    family: Asset
+    type: DataAsset
+  - domain: Data
+    family: Asset
+    type: PrimaryDataAsset
+  - domain: Data
+    family: Curve
+    type: CurveFloat
+  - domain: Data
+    family: Curve
+    type: CurveVector
+  - domain: Data
+    family: Curve
+    type: CurveLinearColor
+  - domain: Sequence
+    family: Asset
+    type: LevelSequence
+  - domain: Sequence
+    family: Asset
+    type: TemplateSequence
+  - domain: Sequence
+    family: Asset
+    type: ActorSequence
+  - domain: Sequence
+    family: Asset
+    type: CameraAnimationSequence
+  - domain: Sequence
+    family: Camera
+    type: CameraRig
+  - domain: Sequence
+    family: Camera
+    type: CameraShakeBase
+  - domain: Sequence
+    family: Camera
+    type: MoviePipelineConfig
+  - domain: Sequence
+    family: Camera
+    type: MovieRenderGraphConfig
+  - domain: Physics
+    family: Asset
+    type: PhysicalMaterial
+  - domain: Physics
+    family: Destruction
+    type: ChaosSolverSettings
+  - domain: AI
+    family: Behavior
+    type: BehaviorTree
+  - domain: AI
+    family: Behavior
+    type: BlackboardData
+  - domain: AI
+    family: Behavior
+    type: EnvironmentQuery
+  - domain: AI
+    family: Navigation
+    type: NavigationQueryFilter
+  - domain: AI
+    family: Navigation
+    type: SmartObjectDefinition
+  - domain: AI
+    family: State
+    type: StateTree
+  - domain: AI
+    family: State
+    type: StateTreeSchema
+  - domain: Input
+    family: Action
+    type: InputAction
+  - domain: Input
+    family: Config
+    type: PlayerMappableInputConfig
+  import_or_existing:
+  - domain: Mesh
+    family: StaticMesh
+    type: StaticMesh
+  - domain: Mesh
+    family: Skeletal
+    type: SkeletalMesh
+  - domain: Material
+    family: Texture
+    type: Texture2D
+  - domain: Material
+    family: Texture
+    type: TextureCube
+  - domain: Material
+    family: Texture
+    type: VirtualTexture
+  - domain: Animation
+    family: Sequence
+    type: AnimationSequence
+  - domain: Animation
+    family: Sequence
+    type: AnimationStreamable
+  - domain: Audio
+    family: Source
+    type: SoundWave
+  - domain: UI
+    family: Style
+    type: Font
+  - domain: Physics
+    family: Asset
+    type: PhysicsAsset
+  - domain: Material
+    family: Surface
+    type: MaterialInstance
+  template_or_existing:
+  - domain: Animation
+    family: Sequence
+    type: AnimationComposite
+  - domain: Animation
+    family: Blend
+    type: BlendSpace1D
+  - domain: Animation
+    family: Blend
+    type: BlendSpace
+  - domain: Animation
+    family: Blend
+    type: AimOffset1D
+  - domain: Animation
+    family: Blend
+    type: AimOffset
+  - domain: Animation
+    family: Control
+    type: AnimationMontage
+  - domain: Animation
+    family: Control
+    type: PoseAsset
+  - domain: Animation
+    family: Retarget
+    type: IKRig
+  - domain: Animation
+    family: Retarget
+    type: IKRetargeter
+  - domain: Audio
+    family: Graph
+    type: MetaSoundSource
+  - domain: Audio
+    family: Graph
+    type: MetaSoundPatch
+  - domain: Audio
+    family: Graph
+    type: MetaSoundPreset
+  - domain: Data
+    family: Asset
+    type: EditorUtilityDataAsset
+  - domain: Data
+    family: Localization
+    type: LocalizationTarget
+  - domain: Physics
+    family: Asset
+    type: ChaosCacheCollection
+  - domain: Physics
+    family: Cloth
+    type: ClothAsset
+  - domain: Physics
+    family: Cloth
+    type: ClothConfig
+  - domain: Physics
+    family: Destruction
+    type: GeometryCollection
+  - domain: Editor
+    family: Import
+    type: AssetImportData
+  - domain: Editor
+    family: Import
+    type: ReimportData
+  - domain: Editor
+    family: Automation
+    type: AutomationTestAsset
+  - domain: Editor
+    family: Automation
+    type: ToolMenuProfile
+  special_blueprint_class:
+  - domain: Animation
+    family: Control
+    type: AnimationBlueprint
+  - domain: Blueprint
+    family: Class
+    type: ActorBlueprint
+  - domain: Blueprint
+    family: Class
+    type: PawnBlueprint
+  - domain: Blueprint
+    family: Class
+    type: CharacterBlueprint
+  - domain: Blueprint
+    family: Class
+    type: ComponentBlueprint
+  - domain: Blueprint
+    family: Class
+    type: ActorComponentBlueprint
+  - domain: Blueprint
+    family: Class
+    type: SceneComponentBlueprint
+  - domain: Blueprint
+    family: Class
+    type: FunctionLibraryBlueprint
+  - domain: Blueprint
+    family: Class
+    type: GameModeBlueprint
+  - domain: Blueprint
+    family: Class
+    type: GameStateBlueprint
+  - domain: Blueprint
+    family: Class
+    type: PlayerControllerBlueprint
+  - domain: Blueprint
+    family: Class
+    type: PlayerStateBlueprint
+  - domain: Blueprint
+    family: Class
+    type: HUDBlueprint
+  - domain: Blueprint
+    family: Class
+    type: GameInstanceBlueprint
+  - domain: AI
+    family: Navigation
+    type: NavArea
+  - domain: Editor
+    family: Utility
+    type: EditorUtilityBlueprint
+  - domain: Editor
+    family: Utility
+    type: Blutility
+  special_blueprint_interface:
+  - domain: Blueprint
+    family: Type
+    type: BlueprintInterface
+  special_enum:
+  - domain: Blueprint
+    family: Type
+    type: Enumeration
+  special_struct:
+  - domain: Blueprint
+    family: Type
+    type: Structure
+  special_widget_blueprint:
+  - domain: UI
+    family: Widget
+    type: WidgetBlueprint
+  - domain: UI
+    family: Widget
+    type: EditorUtilityWidget
+  - domain: UI
+    family: Widget
+    type: CommonUIWidget
+  special_data_table:
+  - domain: Data
+    family: Table
+    type: DataTable
+  - domain: Data
+    family: Table
+    type: CurveTable
+  - domain: Data
+    family: Table
+    type: CompositeDataTable
+  - domain: Data
+    family: Tag
+    type: GameplayTagTable
+  - domain: Data
+    family: Tag
+    type: GameplayTagRedirectTable
+  special_string_table:
+  - domain: Data
+    family: Localization
+    type: StringTable
+  special_input_mapping_context:
+  - domain: Input
+    family: Mapping
+    type: InputMappingContext
+  special_external_file:
+  - domain: Editor
+    family: Audit
+    type: AssetReport
+  - domain: Editor
+    family: Automation
+    type: PythonScript

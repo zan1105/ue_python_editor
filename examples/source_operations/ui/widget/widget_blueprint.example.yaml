@@ -1,0 +1,51 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_UI_WIDGET_WIDGET_BLUEPRINT
+  operation_name: ui.widget.widget_blueprint.example
+  description: Template for UI/Widget/WidgetBlueprint.
+  tags:
+  - example
+  - ui
+  - widget
+  - widget_blueprint
+  template_key: UI/Widget/WidgetBlueprint
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.widget.widget_blueprint
+  class: WidgetBlueprintAction
+asset:
+  domain: UI
+  family: Widget
+  type: WidgetBlueprint
+target:
+  asset_path: /Game/Examples/UI/Widget/WidgetBlueprint/EX_WidgetBlueprint
+  class_hint: WidgetBlueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_widget_blueprint
+  factory_hint: WidgetBlueprintFactory
+  parent_class: UserWidget
+  asset_class: WidgetBlueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  widget_tree:
+    root:
+      name: RootCanvas
+      widget_class: CanvasPanel
+      props: {}
+    children: []
+  bindings: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.widget.widget_blueprint.special_widget_blueprint
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.widget.widget_blueprint.special_widget_blueprint

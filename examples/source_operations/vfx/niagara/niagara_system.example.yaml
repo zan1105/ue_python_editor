@@ -1,0 +1,102 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_VFX_NIAGARA_NIAGARA_SYSTEM
+  operation_name: vfx.niagara.niagara_system.example
+  description: Example Niagara system recipe with template emitters, module setup, and custom Python fallback.
+  tags:
+  - example
+  - niagara
+  - niagara_system
+  - vfx
+  template_key: VFX/Niagara/NiagaraSystem
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_system
+  class: NiagaraSystemAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraSystem
+target:
+  asset_path: /Game/Examples/VFX/Niagara/NiagaraSystem/EX_NiagaraSparkBurst
+  class_hint: NiagaraSystem
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraSystemFactoryNew
+  parent_class: ''
+  asset_class: NiagaraSystem
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  factory_properties:
+    system_to_copy:
+      __type: asset
+      asset_path: /Niagara/DefaultAssets/Templates/Systems/RadialBurst
+  set_editor_properties:
+    fixed_tick_delta: true
+    fixed_tick_delta_time: 0.016666667
+  niagara_system:
+    warmup_time: 0.0
+    emitters:
+    - name: BurstCore
+      template: simple_sprite_burst
+      local_space: true
+      modules:
+      - name: Initialize Particle
+        script_asset: initialize_particle
+        parameters:
+          Lifetime:
+            kind: float
+            value: 0.35
+          Color:
+            kind: color
+            value:
+            - 1.0
+            - 0.72
+            - 0.18
+            - 1.0
+      - name: Add Velocity
+        script_asset: add_velocity
+        parameters:
+          Velocity:
+            kind: vec3
+            value:
+            - 0.0
+            - 0.0
+            - 420.0
+      - name: Scale Color
+        script_asset: scale_color
+        parameters:
+          Scale RGB:
+            input:
+              kind: color
+              value:
+              - 1.0
+              - 0.35
+              - 0.05
+              - 1.0
+    custom_python: |
+      # Use this hook when the declarative recipe is not enough for a bespoke look.
+      # Available names: unreal, ue_ops, system_asset, system_context, emitter_contexts, build_script_input, make_renderer.
+      result = {
+        "emitters": list(emitter_contexts.keys()),
+      }
+  custom_python: |
+    # Post-recipe hook. Useful for final metadata, library visibility, or project-specific tags.
+    result = {
+      "asset_name": asset.get_name(),
+      "recipe_emitters": recipe_summary.get("emitters", []),
+    }
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_system.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_system.factory_or_template

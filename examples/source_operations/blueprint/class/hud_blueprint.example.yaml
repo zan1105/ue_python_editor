@@ -1,0 +1,46 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_CLASS_HUD_BLUEPRINT
+  operation_name: blueprint.class.hud_blueprint.example
+  description: Template for Blueprint/Class/HUDBlueprint.
+  tags:
+  - blueprint
+  - class
+  - example
+  - hud_blueprint
+  template_key: Blueprint/Class/HUDBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.hud_blueprint
+  class: HudBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: HUDBlueprint
+target:
+  asset_path: /Game/Examples/Blueprint/Class/HUDBlueprint/EX_HUDBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: HUD
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.hud_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.hud_blueprint.special_blueprint_class

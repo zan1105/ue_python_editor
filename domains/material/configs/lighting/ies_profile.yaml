@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MATERIAL_LIGHTING_IES_PROFILE
+  operation_name: material.lighting.ies_profile.template
+  description: Template for Material/Lighting/IESProfile.
+  tags:
+  - material
+  - lighting
+  - ies_profile
+  template_key: Material/Lighting/IESProfile
+  codex_ready: true
+handler:
+  module: domains.material.scripts.lighting.ies_profile
+  class: IesProfileAction
+asset:
+  domain: Material
+  family: Lighting
+  type: IESProfile
+target:
+  asset_path: /Game/Templates/Material/Lighting/IESProfile/T_IESProfile
+  class_hint: IESProfile
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: IESProfile
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.lighting.ies_profile.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.lighting.ies_profile.factory_or_template

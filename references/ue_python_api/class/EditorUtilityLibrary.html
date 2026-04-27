@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>unreal.EditorUtilityLibrary — Unreal Python 5.7 (Experimental) documentation</title>
+<link href="../_static/pygments.css?v=03e43079&amp;application_version=5.7" rel="stylesheet" type="text/css"/>
+<link href="../_static/ue_api.css?v=ff563fc6&amp;application_version=5.7" rel="stylesheet" type="text/css"/>
+<script src="../_static/documentation_options.js?v=4b282ba4&amp;application_version=5.7"></script>
+<script src="../_static/doctools.js?v=9bcbadda&amp;application_version=5.7"></script>
+<script src="../_static/sphinx_highlight.js?v=dc90522c&amp;application_version=5.7"></script>
+<link href="../genindex.html?application_version=5.7" rel="index" title="Index"/>
+<link href="../search.html?application_version=5.7" rel="search" title="Search"/>
+<link href="EditorUtilityListView.html?application_version=5.7" rel="next" title="unreal.EditorUtilityListView"/>
+<link href="EditorUtilityInputKeySelector.html?application_version=5.7" rel="prev" title="unreal.EditorUtilityInputKeySelector"/>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&uj=true" async defer></script></head><body>
+<script>window.__tracking_base = 'https://tracking.epicgames.com';</script>
+<script async="" src="https://tracking.epicgames.com/tracking.js"></script>
+<div id="head"></div>
+<script>
+$(document).ready(function () {
+    $.ajax({
+        url: "https://www.unrealengine.com/epic-games-header?useServerUrl=true&lang=en-US",
+        context: document.body
+    }).done(function (data) {
+        $("#head").html(data);
+    }).fail(function( jqXHR, textStatus, errorThrown ) {
+	});
+});
+
+window._egNavAfterConfigSet = function() {
+	_epicGamesNav.hideSignIn = true;
+	_epicGamesNav.hideLocale = true;
+};
+</script>
+<div aria-label="Related" class="related" role="navigation">
+<h3>Navigation</h3>
+<ul>
+<li class="right" style="margin-right: 10px">
+<a accesskey="I" href="../genindex.html?application_version=5.7" title="General Index">index</a></li>
+<li class="right">
+<a accesskey="N" href="EditorUtilityListView.html?application_version=5.7" title="unreal.EditorUtilityListView">next</a> |</li>
+<li class="right">
+<a accesskey="P" href="EditorUtilityInputKeySelector.html?application_version=5.7" title="unreal.EditorUtilityInputKeySelector">previous</a> |</li>
+<li class="nav-item nav-item-0"><a href="../index.html?application_version=5.7">Unreal Python 5.7 (Experimental) documentation</a> »</li>
+<li class="nav-item nav-item-this"><a href="?application_version=5.7"><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityLibrary</span></code></a></li>
+</ul>
+</div>
+<div class="document">
+<div class="documentwrapper">
+<div class="bodywrapper">
+<div class="body" role="main">
+<section id="unreal-editorutilitylibrary">
+<h1><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityLibrary</span></code><a class="headerlink" href="?application_version=5.7#unreal-editorutilitylibrary" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">unreal.</span></span><span class="sig-name descname"><span class="pre">EditorUtilityLibrary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><span class="pre">Object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/2/library/constants.html#None" title="(in Python v2.7)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Name.html?application_version=5.7#unreal.Name" title="unreal.Name"><span class="pre">Name</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'None'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="BlueprintFunctionLibrary.html?application_version=5.7#unreal.BlueprintFunctionLibrary" title="unreal.BlueprintFunctionLibrary"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlueprintFunctionLibrary</span></code></a></p>
+<p>Expose editor utility functions to Blutilities</p>
+<p><strong>C++ Source:</strong></p>
+<ul class="simple">
+<li><p><strong>Module</strong>: Blutility</p></li>
+<li><p><strong>File</strong>: EditorUtilityLibrary.h</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.add_source_widget">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">add_source_widget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget_blueprint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget_parent_name</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Widget.html?application_version=5.7#unreal.Widget" title="unreal.Widget"><span class="pre">Widget</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.add_source_widget" title="Link to this definition">¶</a></dt>
+<dd><p>Create a new widget and add to the specific widget blueprint’s widget tree</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>widget_blueprint</strong> (<a class="reference internal" href="WidgetBlueprint.html?application_version=5.7#unreal.WidgetBlueprint" title="unreal.WidgetBlueprint"><em>WidgetBlueprint</em></a>) – The widget blueprint to add a widget to</p></li>
+<li><p><strong>widget_class</strong> (<a class="reference external" href="https://docs.python.org/2/library/functions.html#type" title="(in Python v2.7)"><em>type</em></a><em>(</em><a class="reference internal" href="Class.html?application_version=5.7#unreal.Class" title="unreal.Class"><em>Class</em></a><em>)</em>) – The widget class to add to the widget blueprint</p></li>
+<li><p><strong>widget_name</strong> (<a class="reference internal" href="Name.html?application_version=5.7#unreal.Name" title="unreal.Name"><em>Name</em></a>) – The name to give the new widget</p></li>
+<li><p><strong>widget_parent_name</strong> (<a class="reference internal" href="Name.html?application_version=5.7#unreal.Name" title="unreal.Name"><em>Name</em></a>) – The name of the existing widget that will hold the new widget. Must be an existing Panel Widget or none of if the widget tree is empty and the new widget will become the RootWidget.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The widget that was created and added to the widget blueprint</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Widget.html?application_version=5.7#unreal.Widget" title="unreal.Widget">Widget</a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.cast_to_widget_blueprint">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cast_to_widget_blueprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object)</span> <span class="pre">-&gt;</span> <span class="pre">(branches=CastToWidgetBlueprintCases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">as_widget_blueprint=WidgetBlueprint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.cast_to_widget_blueprint" title="Link to this definition">¶</a></dt>
+<dd><p>Cast to Widget Blueprint</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>object</strong> (<a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><em>Object</em></a>)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><p>branches (CastToWidgetBlueprintCases):</p>
+<p>as_widget_blueprint (WidgetBlueprint):</p>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.convert_to_editor_utility_widget">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convert_to_editor_utility_widget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget_bp</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/2/library/constants.html#None" title="(in Python v2.7)"><span class="pre">None</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.convert_to_editor_utility_widget" title="Link to this definition">¶</a></dt>
+<dd><p>Convert to Editor Utility Widget</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>widget_bp</strong> (<a class="reference internal" href="WidgetBlueprint.html?application_version=5.7#unreal.WidgetBlueprint" title="unreal.WidgetBlueprint"><em>WidgetBlueprint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.find_source_widget_by_name">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">find_source_widget_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget_blueprint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget_name</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Widget.html?application_version=5.7#unreal.Widget" title="unreal.Widget"><span class="pre">Widget</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.find_source_widget_by_name" title="Link to this definition">¶</a></dt>
+<dd><p>Searches the blueprint’s widget hierarchy for a widget with the specified name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>widget_blueprint</strong> (<a class="reference internal" href="WidgetBlueprint.html?application_version=5.7#unreal.WidgetBlueprint" title="unreal.WidgetBlueprint"><em>WidgetBlueprint</em></a>)</p></li>
+<li><p><strong>widget_name</strong> (<a class="reference internal" href="Name.html?application_version=5.7#unreal.Name" title="unreal.Name"><em>Name</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Widget.html?application_version=5.7#unreal.Widget" title="unreal.Widget">Widget</a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_actor_reference">
+<span class="sig-name descname"><span class="pre">get_actor_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_to_actor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Actor.html?application_version=5.7#unreal.Actor" title="unreal.Actor"><span class="pre">Actor</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_actor_reference" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to find the actor specified by PathToActor in the current editor world</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path_to_actor</strong> (<a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><em>str</em></a>) – The path to the actor (e.g. PersistentLevel.PlayerStart)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A reference to the actor, or none if it wasn’t found</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Actor.html?application_version=5.7#unreal.Actor" title="unreal.Actor">Actor</a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_current_content_browser_item_path">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_current_content_browser_item_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="ContentBrowserItemPath.html?application_version=5.7#unreal.ContentBrowserItemPath" title="unreal.ContentBrowserItemPath"><span class="pre">ContentBrowserItemPath</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_current_content_browser_item_path" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the current content browser path if one is open, whether it is internal or virtual.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ContentBrowserItemPath.html?application_version=5.7#unreal.ContentBrowserItemPath" title="unreal.ContentBrowserItemPath">ContentBrowserItemPath</a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_current_content_browser_path">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_current_content_browser_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">str</span> <span class="pre">or</span> <span class="pre">None</span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_current_content_browser_path" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to get the path for the active content browser, returns false if there is no active content browser
+or if it was a virtual path</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><p>Whether a path was successfully returned</p>
+<p>out_path (str): The returned path if successfully found</p>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)">str</a> or None</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_asset_data">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_asset_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="AssetData.html?application_version=5.7#unreal.AssetData" title="unreal.AssetData"><span class="pre">AssetData</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_asset_data" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the set of currently selected asset data</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference internal" href="AssetData.html?application_version=5.7#unreal.AssetData" title="unreal.AssetData">AssetData</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_assets">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_assets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><span class="pre">Object</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_assets" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the set of currently selected assets</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object">Object</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_assets_of_class">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_assets_of_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asset_class</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><span class="pre">Object</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_assets_of_class" title="Link to this definition">¶</a></dt>
+<dd><p>Get Selected Assets Of Class</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>asset_class</strong> (<a class="reference external" href="https://docs.python.org/2/library/functions.html#type" title="(in Python v2.7)"><em>type</em></a><em>(</em><a class="reference internal" href="Class.html?application_version=5.7#unreal.Class" title="unreal.Class"><em>Class</em></a><em>)</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object">Object</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_blueprint_classes">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_blueprint_classes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/2/library/functions.html#type" title="(in Python v2.7)"><span class="pre">type</span></a><span class="p"><span class="pre">(</span></span><a class="reference internal" href="Class.html?application_version=5.7#unreal.Class" title="unreal.Class"><span class="pre">Class</span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_blueprint_classes" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the set of currently selected classes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference external" href="https://docs.python.org/2/library/functions.html#type" title="(in Python v2.7)">type</a>(<a class="reference internal" href="Class.html?application_version=5.7#unreal.Class" title="unreal.Class">Class</a>)]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_folder_paths">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_folder_paths</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_folder_paths" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the path to the currently selected folder in the content browser</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selected_path_view_folder_paths">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selected_path_view_folder_paths</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_path_view_folder_paths" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the folders that are selected in the path view for the content browser</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selection_bounds">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selection_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">)</span> <span class="pre">-&gt;</span> <span class="pre">(origin=Vector</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box_extent=Vector</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sphere_radius=float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selection_bounds" title="Link to this definition">¶</a></dt>
+<dd><p>Get Selection Bounds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><p>origin (Vector):</p>
+<p>box_extent (Vector):</p>
+<p>sphere_radius (float):</p>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.get_selection_set">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_selection_set</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Actor.html?application_version=5.7#unreal.Actor" title="unreal.Actor"><span class="pre">Actor</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selection_set" title="Link to this definition">¶</a></dt>
+<dd><p>Get Selection Set</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array">Array</a>[<a class="reference internal" href="Actor.html?application_version=5.7#unreal.Actor" title="unreal.Actor">Actor</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.rename_asset">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rename_asset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_name</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/2/library/constants.html#None" title="(in Python v2.7)"><span class="pre">None</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.rename_asset" title="Link to this definition">¶</a></dt>
+<dd><p>Renames an asset (cannot move folders)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>asset</strong> (<a class="reference internal" href="Object.html?application_version=5.7#unreal.Object" title="unreal.Object"><em>Object</em></a>)</p></li>
+<li><p><strong>new_name</strong> (<a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><em>str</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unreal.EditorUtilityLibrary.sync_browser_to_folders">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sync_browser_to_folders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder_list</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/2/library/constants.html#None" title="(in Python v2.7)"><span class="pre">None</span></a></span></span><a class="headerlink" href="?application_version=5.7#unreal.EditorUtilityLibrary.sync_browser_to_folders" title="Link to this definition">¶</a></dt>
+<dd><p>Sync the Content Browser to the given folder(s)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>folder_list</strong> (<a class="reference internal" href="Array.html?application_version=5.7#unreal.Array" title="unreal.Array"><em>Array</em></a><em>[</em><a class="reference external" href="https://docs.python.org/2/library/functions.html#str" title="(in Python v2.7)"><em>str</em></a><em>]</em>) – The list of folders to sync to in the Content Browser</p>
+</dd>
+</dl>
+</dd></dl>
+</dd></dl>
+</section>
+<div class="clearer"></div>
+</div>
+</div>
+</div>
+<div aria-label="Main" class="sphinxsidebar" role="navigation">
+<div class="sphinxsidebarwrapper">
+<div>
+<h3><a href="../index.html?application_version=5.7">Table of Contents</a></h3>
+<ul>
+<li><a class="reference internal" href="?application_version=5.7#"><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityLibrary</span></code></a><ul>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary</span></code></a><ul>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.add_source_widget"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.add_source_widget()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.cast_to_widget_blueprint"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.cast_to_widget_blueprint()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.convert_to_editor_utility_widget"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.convert_to_editor_utility_widget()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.find_source_widget_by_name"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.find_source_widget_by_name()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_actor_reference"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_actor_reference()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_current_content_browser_item_path"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_current_content_browser_item_path()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_current_content_browser_path"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_current_content_browser_path()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_asset_data"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_asset_data()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_assets"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_assets()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_assets_of_class"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_assets_of_class()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_blueprint_classes"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_blueprint_classes()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_folder_paths"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_folder_paths()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selected_path_view_folder_paths"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selected_path_view_folder_paths()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selection_bounds"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selection_bounds()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.get_selection_set"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.get_selection_set()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.rename_asset"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.rename_asset()</span></code></a></li>
+<li><a class="reference internal" href="?application_version=5.7#unreal.EditorUtilityLibrary.sync_browser_to_folders"><code class="docutils literal notranslate"><span class="pre">EditorUtilityLibrary.sync_browser_to_folders()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<h4>Previous topic</h4>
+<p class="topless"><a href="EditorUtilityInputKeySelector.html?application_version=5.7" title="previous chapter"><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityInputKeySelector</span></code></a></p>
+</div>
+<div>
+<h4>Next topic</h4>
+<p class="topless"><a href="EditorUtilityListView.html?application_version=5.7" title="next chapter"><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityListView</span></code></a></p>
+</div>
+<search id="searchbox" role="search" style="display: none">
+<h3 id="searchlabel">Quick search</h3>
+<div class="searchformwrapper">
+<form action="../search.html" class="search" method="get">
+<input aria-labelledby="searchlabel" autocapitalize="off" autocomplete="off" autocorrect="off" name="q" spellcheck="false" type="text"/>
+<input type="submit" value="Go"/>
+<input name="application_version" type="hidden" value="5.7"/></form>
+</div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+</div>
+</div>
+<div class="clearer"></div>
+</div>
+<div aria-label="Related" class="related" role="navigation">
+<h3>Navigation</h3>
+<ul>
+<li class="right" style="margin-right: 10px">
+<a href="../genindex.html?application_version=5.7" title="General Index">index</a></li>
+<li class="right">
+<a href="EditorUtilityListView.html?application_version=5.7" title="unreal.EditorUtilityListView">next</a> |</li>
+<li class="right">
+<a href="EditorUtilityInputKeySelector.html?application_version=5.7" title="unreal.EditorUtilityInputKeySelector">previous</a> |</li>
+<li class="nav-item nav-item-0"><a href="../index.html?application_version=5.7">Unreal Python 5.7 (Experimental) documentation</a> »</li>
+<li class="nav-item nav-item-this"><a href="?application_version=5.7"><code class="docutils literal notranslate"><span class="pre">unreal.EditorUtilityLibrary</span></code></a></li>
+</ul>
+</div>
+<div class="footer" role="contentinfo">
+    © Copyright ©, Epic Games, Inc. All rights reserved. Unreal and its logo are Epic’s trademarks or registered trademarks in the US and elsewhere.
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eacf8b99c8a0067',t:'MTc3NTk0MTc1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

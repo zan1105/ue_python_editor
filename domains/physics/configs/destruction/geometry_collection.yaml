@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_PHYSICS_DESTRUCTION_GEOMETRY_COLLECTION
+  operation_name: physics.destruction.geometry_collection.template
+  description: Template for Physics/Destruction/GeometryCollection.
+  tags:
+  - physics
+  - destruction
+  - geometry_collection
+  template_key: Physics/Destruction/GeometryCollection
+  codex_ready: true
+handler:
+  module: domains.physics.scripts.destruction.geometry_collection
+  class: GeometryCollectionAction
+asset:
+  domain: Physics
+  family: Destruction
+  type: GeometryCollection
+target:
+  asset_path: /Game/Templates/Physics/Destruction/GeometryCollection/T_GeometryCollection
+  class_hint: GeometryCollection
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: GeometryCollection
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: physics.destruction.geometry_collection.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: physics.destruction.geometry_collection.template_or_existing

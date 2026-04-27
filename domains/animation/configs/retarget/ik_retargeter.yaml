@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_RETARGET_IK_RETARGETER
+  operation_name: animation.retarget.ik_retargeter.template
+  description: Template for Animation/Retarget/IKRetargeter.
+  tags:
+  - animation
+  - retarget
+  - ik_retargeter
+  template_key: Animation/Retarget/IKRetargeter
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.retarget.ik_retargeter
+  class: IkRetargeterAction
+asset:
+  domain: Animation
+  family: Retarget
+  type: IKRetargeter
+target:
+  asset_path: /Game/Templates/Animation/Retarget/IKRetargeter/T_IKRetargeter
+  class_hint: IKRetargeter
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: IKRetargetFactory
+  parent_class: ''
+  asset_class: IKRetargeter
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.retarget.ik_retargeter.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.retarget.ik_retargeter.template_or_existing

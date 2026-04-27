@@ -1,0 +1,49 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_VFX_NIAGARA_NIAGARA_EMITTER
+  operation_name: vfx.niagara.niagara_emitter.template
+  description: Template for VFX/Niagara/NiagaraEmitter.
+  tags:
+  - vfx
+  - niagara
+  - niagara_emitter
+  template_key: VFX/Niagara/NiagaraEmitter
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_emitter
+  class: NiagaraEmitterAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraEmitter
+target:
+  asset_path: /Game/Templates/VFX/Niagara/NiagaraEmitter/T_NiagaraEmitter
+  class_hint: NiagaraEmitter
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraEmitterFactoryNew
+  parent_class: ''
+  asset_class: NiagaraEmitter
+  template_asset_path: ''
+  notes:
+  - params.factory_properties can configure NiagaraEmitterFactoryNew, including EmitterToCopy and default-module flags.
+  - params.niagara_emitter currently focuses on custom Python escape hatches for standalone emitter assets.
+  - Prefer NiagaraSystem recipes for full effect authoring, then emitters/modules/renderers are assembled inside one system plan.
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  niagara_emitter: {}
+  custom_python: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_emitter.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_emitter.factory_or_template

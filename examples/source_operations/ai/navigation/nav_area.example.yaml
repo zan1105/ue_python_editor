@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AI_NAVIGATION_NAV_AREA
+  operation_name: ai.navigation.nav_area.example
+  description: Template for AI/Navigation/NavArea.
+  tags:
+  - ai
+  - example
+  - nav_area
+  - navigation
+  template_key: AI/Navigation/NavArea
+  codex_ready: true
+handler:
+  module: domains.ai.scripts.navigation.nav_area
+  class: NavAreaAction
+asset:
+  domain: AI
+  family: Navigation
+  type: NavArea
+target:
+  asset_path: /Game/Examples/AI/Navigation/NavArea/EX_NavArea
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: NavArea
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ai.navigation.nav_area.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ai.navigation.nav_area.special_blueprint_class

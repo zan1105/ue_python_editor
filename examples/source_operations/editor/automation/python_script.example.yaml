@@ -1,0 +1,48 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_EDITOR_AUTOMATION_PYTHON_SCRIPT
+  operation_name: editor.automation.python_script.example
+  description: Template for Editor/Automation/PythonScript.
+  tags:
+  - automation
+  - editor
+  - example
+  - python_script
+  template_key: Editor/Automation/PythonScript
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.automation.python_script
+  class: PythonScriptAction
+asset:
+  domain: Editor
+  family: Automation
+  type: PythonScript
+target:
+  asset_path: ./generated/editor_automation_python_script.py
+  class_hint: PythonScriptFile
+  create_if_missing: true
+strategy:
+  create_strategy: special_external_file
+  factory_hint: ''
+  parent_class: ''
+  asset_class: PythonScriptFile
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  output_file: ./generated/example_script.py
+  body: '# generated python script
+
+    '
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.automation.python_script.special_external_file
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.automation.python_script.special_external_file

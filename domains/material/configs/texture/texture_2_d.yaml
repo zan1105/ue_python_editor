@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MATERIAL_TEXTURE_TEXTURE_2_D
+  operation_name: material.texture.texture_2_d.template
+  description: Template for Material/Texture/Texture2D.
+  tags:
+  - material
+  - texture
+  - texture_2_d
+  template_key: Material/Texture/Texture2D
+  codex_ready: true
+handler:
+  module: domains.material.scripts.texture.texture_2_d
+  class: Texture2DAction
+asset:
+  domain: Material
+  family: Texture
+  type: Texture2D
+target:
+  asset_path: /Game/Templates/Material/Texture/Texture2D/T_Texture2D
+  class_hint: Texture2D
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: Texture2D
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.texture.texture_2_d.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.texture.texture_2_d.import_or_existing

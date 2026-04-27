@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MATERIAL_TEXTURE_TEXTURE_CUBE
+  operation_name: material.texture.texture_cube.template
+  description: Template for Material/Texture/TextureCube.
+  tags:
+  - material
+  - texture
+  - texture_cube
+  template_key: Material/Texture/TextureCube
+  codex_ready: true
+handler:
+  module: domains.material.scripts.texture.texture_cube
+  class: TextureCubeAction
+asset:
+  domain: Material
+  family: Texture
+  type: TextureCube
+target:
+  asset_path: /Game/Templates/Material/Texture/TextureCube/T_TextureCube
+  class_hint: TextureCube
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: TextureCube
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.texture.texture_cube.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.texture.texture_cube.import_or_existing

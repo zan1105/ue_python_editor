@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_EDITOR_AUTOMATION_AUTOMATION_TEST_ASSET
+  operation_name: editor.automation.automation_test_asset.template
+  description: Template for Editor/Automation/AutomationTestAsset.
+  tags:
+  - editor
+  - automation
+  - automation_test_asset
+  template_key: Editor/Automation/AutomationTestAsset
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.automation.automation_test_asset
+  class: AutomationTestAssetAction
+asset:
+  domain: Editor
+  family: Automation
+  type: AutomationTestAsset
+target:
+  asset_path: /Game/Templates/Editor/Automation/AutomationTestAsset/T_AutomationTestAsset
+  class_hint: AutomationTestAsset
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: AutomationTestAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.automation.automation_test_asset.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.automation.automation_test_asset.template_or_existing

@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_INPUT_MAPPING_INPUT_MAPPING_CONTEXT
+  operation_name: input.mapping.input_mapping_context.example
+  description: Template for Input/Mapping/InputMappingContext.
+  tags:
+  - example
+  - input
+  - input_mapping_context
+  - mapping
+  template_key: Input/Mapping/InputMappingContext
+  codex_ready: true
+handler:
+  module: domains.input.scripts.mapping.input_mapping_context
+  class: InputMappingContextAction
+asset:
+  domain: Input
+  family: Mapping
+  type: InputMappingContext
+target:
+  asset_path: /Game/Examples/Input/Mapping/InputMappingContext/EX_InputMappingContext
+  class_hint: InputMappingContext
+  create_if_missing: true
+strategy:
+  create_strategy: special_input_mapping_context
+  factory_hint: InputMappingContextFactory
+  parent_class: ''
+  asset_class: InputMappingContext
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  key_mappings: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: input.mapping.input_mapping_context.special_input_mapping_context
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: input.mapping.input_mapping_context.special_input_mapping_context

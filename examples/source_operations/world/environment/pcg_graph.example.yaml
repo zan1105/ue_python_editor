@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_ENVIRONMENT_PCG_GRAPH
+  operation_name: world.environment.pcg_graph.example
+  description: Template for World/Environment/PCGGraph.
+  tags:
+  - environment
+  - example
+  - pcg_graph
+  - world
+  template_key: World/Environment/PCGGraph
+  codex_ready: true
+handler:
+  module: domains.world.scripts.environment.pcg_graph
+  class: PcgGraphAction
+asset:
+  domain: World
+  family: Environment
+  type: PCGGraph
+target:
+  asset_path: /Game/Examples/World/Environment/PCGGraph/EX_PCGGraph
+  class_hint: PCGGraph
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: PCGGraphFactory
+  parent_class: ''
+  asset_class: PCGGraph
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.environment.pcg_graph.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.environment.pcg_graph.factory_or_template

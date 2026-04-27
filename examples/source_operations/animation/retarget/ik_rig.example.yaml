@@ -1,0 +1,70 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_ANIMATION_RETARGET_IK_RIG
+  operation_name: animation.retarget.ik_rig.example
+  description: Template for Animation/Retarget/IKRig.
+  tags:
+  - animation
+  - example
+  - ik_rig
+  - retarget
+  template_key: Animation/Retarget/IKRig
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.retarget.ik_rig
+  class: IkRigAction
+asset:
+  domain: Animation
+  family: Retarget
+  type: IKRig
+target:
+  asset_path: /Game/Examples/Animation/Retarget/IKRig/EX_IKRig
+  class_hint: IKRigDefinition
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: IKRigDefinitionFactory
+  parent_class: ''
+  asset_class: IKRigDefinition
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/Animation/Retarget/IKRig/T_IKRig
+params:
+  set_editor_properties: {}
+  animation_authoring:
+  - op: resolve_controller
+    kind: ik_rig
+    store_as: rig_controller
+  - op: call_method
+    target:
+      __var: rig_controller
+    method: set_skeletal_mesh
+    args:
+    - __type: asset
+      asset_path: /Game/Examples/Characters/SK_Example.SK_Example
+  - op: call_method
+    target:
+      __var: rig_controller
+    method: apply_auto_generated_retarget_definition
+  - op: call_method
+    target:
+      __var: rig_controller
+    method: apply_auto_fbik
+  - op: call_method
+    target:
+      __var: rig_controller
+    method: set_retarget_root
+    args:
+    - pelvis
+  - op: save_asset
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.retarget.ik_rig.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.retarget.ik_rig.template_or_existing

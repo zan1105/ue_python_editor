@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_MATERIAL_TEXTURE_RENDER_TARGET
+  operation_name: material.texture.render_target.example
+  description: Template for Material/Texture/RenderTarget.
+  tags:
+  - example
+  - material
+  - render_target
+  - texture
+  template_key: Material/Texture/RenderTarget
+  codex_ready: true
+handler:
+  module: domains.material.scripts.texture.render_target
+  class: RenderTargetAction
+asset:
+  domain: Material
+  family: Texture
+  type: RenderTarget
+target:
+  asset_path: /Game/Examples/Material/Texture/RenderTarget/EX_RenderTarget
+  class_hint: TextureRenderTarget2D
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: TextureRenderTargetFactoryNew
+  parent_class: ''
+  asset_class: TextureRenderTarget2D
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.texture.render_target.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.texture.render_target.factory_or_template

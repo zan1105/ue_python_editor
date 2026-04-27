@@ -1,0 +1,49 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_VFX_NIAGARA_NIAGARA_SYSTEM
+  operation_name: vfx.niagara.niagara_system.template
+  description: Template for VFX/Niagara/NiagaraSystem.
+  tags:
+  - vfx
+  - niagara
+  - niagara_system
+  template_key: VFX/Niagara/NiagaraSystem
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_system
+  class: NiagaraSystemAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraSystem
+target:
+  asset_path: /Game/Templates/VFX/Niagara/NiagaraSystem/T_NiagaraSystem
+  class_hint: NiagaraSystem
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraSystemFactoryNew
+  parent_class: ''
+  asset_class: NiagaraSystem
+  template_asset_path: ''
+  notes:
+  - params.factory_properties can configure NiagaraSystemFactoryNew, including SystemToCopy.
+  - params.niagara_system can add emitters, modules, renderers, warmup, and pre-finalize custom Python.
+  - params.custom_python runs after the recipe and receives the created asset plus recipe_summary.
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  niagara_system: {}
+  custom_python: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_system.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_system.factory_or_template

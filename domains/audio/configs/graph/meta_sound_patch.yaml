@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AUDIO_GRAPH_META_SOUND_PATCH
+  operation_name: audio.graph.meta_sound_patch.template
+  description: Template for Audio/Graph/MetaSoundPatch.
+  tags:
+  - audio
+  - graph
+  - meta_sound_patch
+  template_key: Audio/Graph/MetaSoundPatch
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.graph.meta_sound_patch
+  class: MetaSoundPatchAction
+asset:
+  domain: Audio
+  family: Graph
+  type: MetaSoundPatch
+target:
+  asset_path: /Game/Templates/Audio/Graph/MetaSoundPatch/T_MetaSoundPatch
+  class_hint: MetaSoundPatch
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: MetaSoundPatch
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.graph.meta_sound_patch.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.graph.meta_sound_patch.template_or_existing

@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_CONTROL_POSE_ASSET
+  operation_name: animation.control.pose_asset.template
+  description: Template for Animation/Control/PoseAsset.
+  tags:
+  - animation
+  - control
+  - pose_asset
+  template_key: Animation/Control/PoseAsset
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.control.pose_asset
+  class: PoseAssetAction
+asset:
+  domain: Animation
+  family: Control
+  type: PoseAsset
+target:
+  asset_path: /Game/Templates/Animation/Control/PoseAsset/T_PoseAsset
+  class_hint: PoseAsset
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: PoseAssetFactory
+  parent_class: ''
+  asset_class: PoseAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.control.pose_asset.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.control.pose_asset.template_or_existing

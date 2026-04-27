@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_UI_STYLE_SLATE_WIDGET_STYLE
+  operation_name: ui.style.slate_widget_style.template
+  description: Template for UI/Style/SlateWidgetStyle.
+  tags:
+  - ui
+  - style
+  - slate_widget_style
+  template_key: UI/Style/SlateWidgetStyle
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.style.slate_widget_style
+  class: SlateWidgetStyleAction
+asset:
+  domain: UI
+  family: Style
+  type: SlateWidgetStyle
+target:
+  asset_path: /Game/Templates/UI/Style/SlateWidgetStyle/T_SlateWidgetStyle
+  class_hint: SlateWidgetStyleAsset
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: SlateWidgetStyleAssetFactory
+  parent_class: ''
+  asset_class: SlateWidgetStyleAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.style.slate_widget_style.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.style.slate_widget_style.factory_or_template

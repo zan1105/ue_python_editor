@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_WORLD_LANDSCAPE_LANDSCAPE_LAYER_INFO
+  operation_name: world.landscape.landscape_layer_info.example
+  description: Template for World/Landscape/LandscapeLayerInfo.
+  tags:
+  - example
+  - landscape
+  - landscape_layer_info
+  - world
+  template_key: World/Landscape/LandscapeLayerInfo
+  codex_ready: true
+handler:
+  module: domains.world.scripts.landscape.landscape_layer_info
+  class: LandscapeLayerInfoAction
+asset:
+  domain: World
+  family: Landscape
+  type: LandscapeLayerInfo
+target:
+  asset_path: /Game/Examples/World/Landscape/LandscapeLayerInfo/EX_LandscapeLayerInfo
+  class_hint: LandscapeLayerInfo
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: LandscapeLayerInfoObjectFactory
+  parent_class: ''
+  asset_class: LandscapeLayerInfo
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: world.landscape.landscape_layer_info.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: world.landscape.landscape_layer_info.factory_or_template

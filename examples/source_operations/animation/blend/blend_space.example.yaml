@@ -1,0 +1,90 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_ANIMATION_BLEND_BLEND_SPACE
+  operation_name: animation.blend.blend_space.example
+  description: Template for Animation/Blend/BlendSpace.
+  tags:
+  - animation
+  - blend
+  - blend_space
+  - example
+  template_key: Animation/Blend/BlendSpace
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.blend.blend_space
+  class: BlendSpaceAction
+asset:
+  domain: Animation
+  family: Blend
+  type: BlendSpace
+target:
+  asset_path: /Game/Examples/Animation/Blend/BlendSpace/EX_BlendSpace
+  class_hint: BlendSpace
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: BlendSpaceFactoryNew
+  parent_class: ''
+  asset_class: BlendSpace
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/Animation/Blend/BlendSpace/T_BlendSpace
+params:
+  set_editor_properties:
+    loop: true
+    target_weight_interpolation_speed_per_sec: 4.0
+  factory_properties:
+    target_skeleton:
+      __type: asset
+      asset_path: /Game/Examples/Characters/SK_Example_Skeleton.SK_Example_Skeleton
+    preview_skeletal_mesh:
+      __type: asset
+      asset_path: /Game/Examples/Characters/SK_Example.SK_Example
+  animation_authoring:
+  - op: set_properties
+    properties:
+      preview_base_pose:
+        __type: asset
+        asset_path: /Game/Examples/Animation/Sequence/AS_Example_Idle.AS_Example_Idle
+  - op: set_array_property
+    property: sample_data
+    mode: replace
+    values:
+    - __type: struct
+      struct: BlendSample
+      properties:
+        animation:
+          __type: asset
+          asset_path: /Game/Examples/Animation/Sequence/AS_Example_Idle.AS_Example_Idle
+        sample_value:
+          __type: struct
+          struct: Vector
+          properties:
+            x: 0.0
+            y: 0.0
+            z: 0.0
+    - __type: struct
+      struct: BlendSample
+      properties:
+        animation:
+          __type: asset
+          asset_path: /Game/Examples/Animation/Sequence/AS_Example_Run.AS_Example_Run
+        sample_value:
+          __type: struct
+          struct: Vector
+          properties:
+            x: 600.0
+            y: 0.0
+            z: 0.0
+  - op: save_asset
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.blend.blend_space.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.blend.blend_space.template_or_existing

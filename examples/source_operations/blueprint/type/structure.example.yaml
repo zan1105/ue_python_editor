@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_TYPE_STRUCTURE
+  operation_name: blueprint.type.structure.example
+  description: Template for Blueprint/Type/Structure.
+  tags:
+  - blueprint
+  - example
+  - structure
+  - type
+  template_key: Blueprint/Type/Structure
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.type.structure
+  class: StructureAction
+asset:
+  domain: Blueprint
+  family: Type
+  type: Structure
+target:
+  asset_path: /Game/Examples/Blueprint/Type/Structure/EX_Structure
+  class_hint: UserDefinedStruct
+  create_if_missing: true
+strategy:
+  create_strategy: special_struct
+  factory_hint: StructureFactory
+  parent_class: ''
+  asset_class: UserDefinedStruct
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.type.structure.special_struct
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.type.structure.special_struct

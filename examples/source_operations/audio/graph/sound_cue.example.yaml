@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_GRAPH_SOUND_CUE
+  operation_name: audio.graph.sound_cue.example
+  description: Template for Audio/Graph/SoundCue.
+  tags:
+  - audio
+  - example
+  - graph
+  - sound_cue
+  template_key: Audio/Graph/SoundCue
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.graph.sound_cue
+  class: SoundCueAction
+asset:
+  domain: Audio
+  family: Graph
+  type: SoundCue
+target:
+  asset_path: /Game/Examples/Audio/Graph/SoundCue/EX_SoundCue
+  class_hint: SoundCue
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: SoundCue
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.graph.sound_cue.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.graph.sound_cue.factory_or_template

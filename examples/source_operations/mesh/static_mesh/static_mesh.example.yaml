@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_MESH_STATIC_MESH_STATIC_MESH
+  operation_name: mesh.static_mesh.static_mesh.example
+  description: Template for Mesh/StaticMesh/StaticMesh.
+  tags:
+  - example
+  - mesh
+  - static_mesh
+  template_key: Mesh/StaticMesh/StaticMesh
+  codex_ready: true
+handler:
+  module: domains.mesh.scripts.static_mesh.static_mesh
+  class: StaticMeshAction
+asset:
+  domain: Mesh
+  family: StaticMesh
+  type: StaticMesh
+target:
+  asset_path: /Game/Examples/Mesh/StaticMesh/StaticMesh/EX_StaticMesh
+  class_hint: StaticMesh
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: StaticMesh
+  template_asset_path: ''
+  notes:
+  - Preferred flow is import or edit existing asset.
+source:
+  import_file: D:/SourceAssets/StaticMesh.fbx
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: mesh.static_mesh.static_mesh.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: mesh.static_mesh.static_mesh.import_or_existing

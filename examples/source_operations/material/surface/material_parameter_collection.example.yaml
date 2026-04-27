@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_MATERIAL_SURFACE_MATERIAL_PARAMETER_COLLECTION
+  operation_name: material.surface.material_parameter_collection.example
+  description: Template for Material/Surface/MaterialParameterCollection.
+  tags:
+  - example
+  - material
+  - material_parameter_collection
+  - surface
+  template_key: Material/Surface/MaterialParameterCollection
+  codex_ready: true
+handler:
+  module: domains.material.scripts.surface.material_parameter_collection
+  class: MaterialParameterCollectionAction
+asset:
+  domain: Material
+  family: Surface
+  type: MaterialParameterCollection
+target:
+  asset_path: /Game/Examples/Material/Surface/MaterialParameterCollection/EX_MaterialParameterCollection
+  class_hint: MaterialParameterCollection
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: MaterialParameterCollection
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.surface.material_parameter_collection.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.surface.material_parameter_collection.factory_or_template

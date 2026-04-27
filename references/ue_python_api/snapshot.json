@@ -1,0 +1,16 @@
+﻿{
+    "source_url":  "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/",
+    "fetched_at_utc":  "2026-04-11T21:09:21.0337582Z",
+    "output_dir":  ".",
+    "index_file":  "index.html",
+    "symbol_index_file":  "symbol_index.json",
+    "downloaded_symbols":  [
+                               "EditorAssetLibrary",
+                               "AssetRegistryHelpers",
+                               "AssetToolsHelpers",
+                               "EditorAssetSubsystem",
+                               "EditorUtilityLibrary",
+                               "InputMappingContext",
+                               "WidgetBlueprint"
+                           ]
+}

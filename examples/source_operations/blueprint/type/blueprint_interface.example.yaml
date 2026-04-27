@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_TYPE_BLUEPRINT_INTERFACE
+  operation_name: blueprint.type.blueprint_interface.example
+  description: Template for Blueprint/Type/BlueprintInterface.
+  tags:
+  - blueprint
+  - blueprint_interface
+  - example
+  - type
+  template_key: Blueprint/Type/BlueprintInterface
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.type.blueprint_interface
+  class: BlueprintInterfaceAction
+asset:
+  domain: Blueprint
+  family: Type
+  type: BlueprintInterface
+target:
+  asset_path: /Game/Examples/Blueprint/Type/BlueprintInterface/EX_BlueprintInterface
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_interface
+  factory_hint: BlueprintInterfaceFactory
+  parent_class: ''
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.type.blueprint_interface.special_blueprint_interface
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.type.blueprint_interface.special_blueprint_interface

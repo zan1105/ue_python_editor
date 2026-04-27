@@ -1,0 +1,46 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_CLASS_PLAYER_CONTROLLER_BLUEPRINT
+  operation_name: blueprint.class.player_controller_blueprint.example
+  description: Template for Blueprint/Class/PlayerControllerBlueprint.
+  tags:
+  - blueprint
+  - class
+  - example
+  - player_controller_blueprint
+  template_key: Blueprint/Class/PlayerControllerBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.player_controller_blueprint
+  class: PlayerControllerBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: PlayerControllerBlueprint
+target:
+  asset_path: /Game/Examples/Blueprint/Class/PlayerControllerBlueprint/EX_PlayerControllerBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: PlayerController
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.player_controller_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.player_controller_blueprint.special_blueprint_class

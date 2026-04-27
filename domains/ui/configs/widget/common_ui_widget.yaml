@@ -1,0 +1,50 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_UI_WIDGET_COMMON_UI_WIDGET
+  operation_name: ui.widget.common_ui_widget.template
+  description: Template for UI/Widget/CommonUIWidget.
+  tags:
+  - ui
+  - widget
+  - common_ui_widget
+  template_key: UI/Widget/CommonUIWidget
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.widget.common_ui_widget
+  class: CommonUiWidgetAction
+asset:
+  domain: UI
+  family: Widget
+  type: CommonUIWidget
+target:
+  asset_path: /Game/Templates/UI/Widget/CommonUIWidget/T_CommonUIWidget
+  class_hint: WidgetBlueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_widget_blueprint
+  factory_hint: WidgetBlueprintFactory
+  parent_class: CommonActivatableWidget
+  asset_class: WidgetBlueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  widget_tree:
+    root:
+      name: RootCanvas
+      widget_class: CanvasPanel
+      props: {}
+    children: []
+  bindings: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.widget.common_ui_widget.special_widget_blueprint
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.widget.common_ui_widget.special_widget_blueprint

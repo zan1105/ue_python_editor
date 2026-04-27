@@ -1,0 +1,46 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_BLUEPRINT_CLASS_ACTOR_COMPONENT_BLUEPRINT
+  operation_name: blueprint.class.actor_component_blueprint.example
+  description: Template for Blueprint/Class/ActorComponentBlueprint.
+  tags:
+  - actor_component_blueprint
+  - blueprint
+  - class
+  - example
+  template_key: Blueprint/Class/ActorComponentBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.actor_component_blueprint
+  class: ActorComponentBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: ActorComponentBlueprint
+target:
+  asset_path: /Game/Examples/Blueprint/Class/ActorComponentBlueprint/EX_ActorComponentBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: ActorComponent
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.actor_component_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.actor_component_blueprint.special_blueprint_class

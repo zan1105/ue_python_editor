@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_BLUEPRINT_CLASS_GAME_MODE_BLUEPRINT
+  operation_name: blueprint.class.game_mode_blueprint.template
+  description: Template for Blueprint/Class/GameModeBlueprint.
+  tags:
+  - blueprint
+  - class
+  - game_mode_blueprint
+  template_key: Blueprint/Class/GameModeBlueprint
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.class.game_mode_blueprint
+  class: GameModeBlueprintAction
+asset:
+  domain: Blueprint
+  family: Class
+  type: GameModeBlueprint
+target:
+  asset_path: /Game/Templates/Blueprint/Class/GameModeBlueprint/T_GameModeBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: GameModeBase
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  components: []
+  member_variables: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.class.game_mode_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.class.game_mode_blueprint.special_blueprint_class

@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AUDIO_SOURCE_AUDIO_BUS
+  operation_name: audio.source.audio_bus.template
+  description: Template for Audio/Source/AudioBus.
+  tags:
+  - audio
+  - source
+  - audio_bus
+  template_key: Audio/Source/AudioBus
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.source.audio_bus
+  class: AudioBusAction
+asset:
+  domain: Audio
+  family: Source
+  type: AudioBus
+target:
+  asset_path: /Game/Templates/Audio/Source/AudioBus/T_AudioBus
+  class_hint: AudioBus
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: AudioBus
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.source.audio_bus.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.source.audio_bus.factory_or_template

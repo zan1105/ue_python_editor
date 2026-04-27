@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_PHYSICS_ASSET_CHAOS_CACHE_COLLECTION
+  operation_name: physics.asset.chaos_cache_collection.template
+  description: Template for Physics/Asset/ChaosCacheCollection.
+  tags:
+  - physics
+  - asset
+  - chaos_cache_collection
+  template_key: Physics/Asset/ChaosCacheCollection
+  codex_ready: true
+handler:
+  module: domains.physics.scripts.asset.chaos_cache_collection
+  class: ChaosCacheCollectionAction
+asset:
+  domain: Physics
+  family: Asset
+  type: ChaosCacheCollection
+target:
+  asset_path: /Game/Templates/Physics/Asset/ChaosCacheCollection/T_ChaosCacheCollection
+  class_hint: ChaosCacheCollection
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: ChaosCacheCollection
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: physics.asset.chaos_cache_collection.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: physics.asset.chaos_cache_collection.template_or_existing

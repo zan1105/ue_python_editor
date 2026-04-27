@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_ASSET_PRIMARY_DATA_ASSET
+  operation_name: data.asset.primary_data_asset.example
+  description: Template for Data/Asset/PrimaryDataAsset.
+  tags:
+  - asset
+  - data
+  - example
+  - primary_data_asset
+  template_key: Data/Asset/PrimaryDataAsset
+  codex_ready: true
+handler:
+  module: domains.data.scripts.asset.primary_data_asset
+  class: PrimaryDataAssetAction
+asset:
+  domain: Data
+  family: Asset
+  type: PrimaryDataAsset
+target:
+  asset_path: /Game/Examples/Data/Asset/PrimaryDataAsset/EX_PrimaryDataAsset
+  class_hint: PrimaryDataAsset
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: DataAssetFactory
+  parent_class: ''
+  asset_class: PrimaryDataAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.asset.primary_data_asset.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.asset.primary_data_asset.factory_or_template

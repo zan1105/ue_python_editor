@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_EDITOR_UTILITY_EDITOR_UTILITY_BLUEPRINT
+  operation_name: editor.utility.editor_utility_blueprint.example
+  description: Template for Editor/Utility/EditorUtilityBlueprint.
+  tags:
+  - editor
+  - editor_utility_blueprint
+  - example
+  - utility
+  template_key: Editor/Utility/EditorUtilityBlueprint
+  codex_ready: true
+handler:
+  module: domains.editor.scripts.utility.editor_utility_blueprint
+  class: EditorUtilityBlueprintAction
+asset:
+  domain: Editor
+  family: Utility
+  type: EditorUtilityBlueprint
+target:
+  asset_path: /Game/Examples/Editor/Utility/EditorUtilityBlueprint/EX_EditorUtilityBlueprint
+  class_hint: Blueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_blueprint_class
+  factory_hint: ''
+  parent_class: GlobalEditorUtilityBase
+  asset_class: Blueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: editor.utility.editor_utility_blueprint.special_blueprint_class
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: editor.utility.editor_utility_blueprint.special_blueprint_class

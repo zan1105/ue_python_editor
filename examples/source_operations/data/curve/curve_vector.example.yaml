@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_DATA_CURVE_CURVE_VECTOR
+  operation_name: data.curve.curve_vector.example
+  description: Template for Data/Curve/CurveVector.
+  tags:
+  - curve
+  - curve_vector
+  - data
+  - example
+  template_key: Data/Curve/CurveVector
+  codex_ready: true
+handler:
+  module: domains.data.scripts.curve.curve_vector
+  class: CurveVectorAction
+asset:
+  domain: Data
+  family: Curve
+  type: CurveVector
+target:
+  asset_path: /Game/Examples/Data/Curve/CurveVector/EX_CurveVector
+  class_hint: CurveVector
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: CurveVectorFactory
+  parent_class: ''
+  asset_class: CurveVector
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.curve.curve_vector.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.curve.curve_vector.factory_or_template

@@ -1,0 +1,51 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_UI_WIDGET_EDITOR_UTILITY_WIDGET
+  operation_name: ui.widget.editor_utility_widget.example
+  description: Template for UI/Widget/EditorUtilityWidget.
+  tags:
+  - editor_utility_widget
+  - example
+  - ui
+  - widget
+  template_key: UI/Widget/EditorUtilityWidget
+  codex_ready: true
+handler:
+  module: domains.ui.scripts.widget.editor_utility_widget
+  class: EditorUtilityWidgetAction
+asset:
+  domain: UI
+  family: Widget
+  type: EditorUtilityWidget
+target:
+  asset_path: /Game/Examples/UI/Widget/EditorUtilityWidget/EX_EditorUtilityWidget
+  class_hint: WidgetBlueprint
+  create_if_missing: true
+strategy:
+  create_strategy: special_widget_blueprint
+  factory_hint: EditorUtilityWidgetBlueprintFactory
+  parent_class: EditorUtilityWidget
+  asset_class: WidgetBlueprint
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  widget_tree:
+    root:
+      name: RootCanvas
+      widget_class: CanvasPanel
+      props: {}
+    children: []
+  bindings: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: ui.widget.editor_utility_widget.special_widget_blueprint
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: ui.widget.editor_utility_widget.special_widget_blueprint

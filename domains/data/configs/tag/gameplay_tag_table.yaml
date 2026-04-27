@@ -1,0 +1,47 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_DATA_TAG_GAMEPLAY_TAG_TABLE
+  operation_name: data.tag.gameplay_tag_table.template
+  description: Template for Data/Tag/GameplayTagTable.
+  tags:
+  - data
+  - tag
+  - gameplay_tag_table
+  template_key: Data/Tag/GameplayTagTable
+  codex_ready: true
+handler:
+  module: domains.data.scripts.tag.gameplay_tag_table
+  class: GameplayTagTableAction
+asset:
+  domain: Data
+  family: Tag
+  type: GameplayTagTable
+target:
+  asset_path: /Game/Templates/Data/Tag/GameplayTagTable/T_GameplayTagTable
+  class_hint: GameplayTagTable
+  create_if_missing: true
+strategy:
+  create_strategy: special_data_table
+  factory_hint: ''
+  parent_class: ''
+  asset_class: GameplayTagTable
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  table_mode: tag
+  source:
+    json_file: ''
+    csv_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: data.tag.gameplay_tag_table.special_data_table
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: data.tag.gameplay_tag_table.special_data_table

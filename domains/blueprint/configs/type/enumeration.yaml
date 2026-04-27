@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_BLUEPRINT_TYPE_ENUMERATION
+  operation_name: blueprint.type.enumeration.template
+  description: Template for Blueprint/Type/Enumeration.
+  tags:
+  - blueprint
+  - type
+  - enumeration
+  template_key: Blueprint/Type/Enumeration
+  codex_ready: true
+handler:
+  module: domains.blueprint.scripts.type.enumeration
+  class: EnumerationAction
+asset:
+  domain: Blueprint
+  family: Type
+  type: Enumeration
+target:
+  asset_path: /Game/Templates/Blueprint/Type/Enumeration/T_Enumeration
+  class_hint: UserDefinedEnum
+  create_if_missing: true
+strategy:
+  create_strategy: special_enum
+  factory_hint: EnumFactory
+  parent_class: ''
+  asset_class: UserDefinedEnum
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: blueprint.type.enumeration.special_enum
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: blueprint.type.enumeration.special_enum

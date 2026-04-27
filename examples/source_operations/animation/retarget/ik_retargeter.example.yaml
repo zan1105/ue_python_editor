@@ -1,0 +1,121 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_ANIMATION_RETARGET_IK_RETARGETER
+  operation_name: animation.retarget.ik_retargeter.example
+  description: Template for Animation/Retarget/IKRetargeter.
+  tags:
+  - animation
+  - example
+  - ik_retargeter
+  - retarget
+  template_key: Animation/Retarget/IKRetargeter
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.retarget.ik_retargeter
+  class: IkRetargeterAction
+asset:
+  domain: Animation
+  family: Retarget
+  type: IKRetargeter
+target:
+  asset_path: /Game/Examples/Animation/Retarget/IKRetargeter/EX_IKRetargeter
+  class_hint: IKRetargeter
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: IKRetargetFactory
+  parent_class: ''
+  asset_class: IKRetargeter
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/Animation/Retarget/IKRetargeter/T_IKRetargeter
+params:
+  set_editor_properties: {}
+  animation_authoring:
+  - op: resolve_controller
+    kind: ik_retargeter
+    store_as: retarget_controller
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: set_ik_rig
+    args:
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Source
+    - __type: asset
+      asset_path: /Game/Examples/Animation/Retarget/IKRig/EX_Source_IKRig.EX_Source_IKRig
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: set_ik_rig
+    args:
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Target
+    - __type: asset
+      asset_path: /Game/Examples/Animation/Retarget/IKRig/EX_Target_IKRig.EX_Target_IKRig
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: set_preview_mesh
+    args:
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Source
+    - __type: asset
+      asset_path: /Game/Examples/Characters/SK_Source.SK_Source
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: set_preview_mesh
+    args:
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Target
+    - __type: asset
+      asset_path: /Game/Examples/Characters/SK_Target.SK_Target
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: add_default_ops
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: auto_map_chains
+    args:
+    - __type: enum
+      enum: AutoMapChainType
+      member: Fuzzy
+    - true
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: create_retarget_pose
+    args:
+    - DefaultTargetPose
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Target
+    store_as: new_target_pose
+  - op: call_method
+    target:
+      __var: retarget_controller
+    method: set_current_retarget_pose
+    args:
+    - __var: new_target_pose
+    - __type: enum
+      enum: RetargetSourceOrTarget
+      member: Target
+  - op: save_asset
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.retarget.ik_retargeter.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.retarget.ik_retargeter.template_or_existing

@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_PHYSICS_CLOTH_CLOTH_ASSET
+  operation_name: physics.cloth.cloth_asset.template
+  description: Template for Physics/Cloth/ClothAsset.
+  tags:
+  - physics
+  - cloth
+  - cloth_asset
+  template_key: Physics/Cloth/ClothAsset
+  codex_ready: true
+handler:
+  module: domains.physics.scripts.cloth.cloth_asset
+  class: ClothAssetAction
+asset:
+  domain: Physics
+  family: Cloth
+  type: ClothAsset
+target:
+  asset_path: /Game/Templates/Physics/Cloth/ClothAsset/T_ClothAsset
+  class_hint: ClothAsset
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: ClothAsset
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: physics.cloth.cloth_asset.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: physics.cloth.cloth_asset.template_or_existing

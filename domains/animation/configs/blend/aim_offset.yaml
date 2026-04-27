@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_ANIMATION_BLEND_AIM_OFFSET
+  operation_name: animation.blend.aim_offset.template
+  description: Template for Animation/Blend/AimOffset.
+  tags:
+  - animation
+  - blend
+  - aim_offset
+  template_key: Animation/Blend/AimOffset
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.blend.aim_offset
+  class: AimOffsetAction
+asset:
+  domain: Animation
+  family: Blend
+  type: AimOffset
+target:
+  asset_path: /Game/Templates/Animation/Blend/AimOffset/T_AimOffset
+  class_hint: AimOffsetBlendSpace
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: AimOffsetBlendSpaceFactoryNew
+  parent_class: ''
+  asset_class: AimOffsetBlendSpace
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  factory_properties: {}
+  animation_authoring: []
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.blend.aim_offset.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.blend.aim_offset.template_or_existing

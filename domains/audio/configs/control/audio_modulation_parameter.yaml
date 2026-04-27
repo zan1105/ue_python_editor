@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_AUDIO_CONTROL_AUDIO_MODULATION_PARAMETER
+  operation_name: audio.control.audio_modulation_parameter.template
+  description: Template for Audio/Control/AudioModulationParameter.
+  tags:
+  - audio
+  - control
+  - audio_modulation_parameter
+  template_key: Audio/Control/AudioModulationParameter
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.control.audio_modulation_parameter
+  class: AudioModulationParameterAction
+asset:
+  domain: Audio
+  family: Control
+  type: AudioModulationParameter
+target:
+  asset_path: /Game/Templates/Audio/Control/AudioModulationParameter/T_AudioModulationParameter
+  class_hint: AudioModulationParameter
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: AudioModulationParameter
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.control.audio_modulation_parameter.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.control.audio_modulation_parameter.factory_or_template

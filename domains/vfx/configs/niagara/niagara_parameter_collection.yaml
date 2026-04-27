@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_VFX_NIAGARA_NIAGARA_PARAMETER_COLLECTION
+  operation_name: vfx.niagara.niagara_parameter_collection.template
+  description: Template for VFX/Niagara/NiagaraParameterCollection.
+  tags:
+  - vfx
+  - niagara
+  - niagara_parameter_collection
+  template_key: VFX/Niagara/NiagaraParameterCollection
+  codex_ready: true
+handler:
+  module: domains.vfx.scripts.niagara.niagara_parameter_collection
+  class: NiagaraParameterCollectionAction
+asset:
+  domain: VFX
+  family: Niagara
+  type: NiagaraParameterCollection
+target:
+  asset_path: /Game/Templates/VFX/Niagara/NiagaraParameterCollection/T_NiagaraParameterCollection
+  class_hint: NiagaraParameterCollection
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: NiagaraParameterCollectionFactoryNew
+  parent_class: ''
+  asset_class: NiagaraParameterCollection
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: vfx.niagara.niagara_parameter_collection.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: vfx.niagara.niagara_parameter_collection.factory_or_template

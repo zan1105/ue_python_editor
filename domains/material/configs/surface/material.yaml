@@ -1,0 +1,43 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MATERIAL_SURFACE_MATERIAL
+  operation_name: material.surface.material.template
+  description: Template for Material/Surface/Material.
+  tags:
+  - material
+  - surface
+  - material
+  template_key: Material/Surface/Material
+  codex_ready: true
+handler:
+  module: domains.material.scripts.surface.material
+  class: MaterialAction
+asset:
+  domain: Material
+  family: Surface
+  type: Material
+target:
+  asset_path: /Game/Templates/Material/Surface/Material/T_Material
+  class_hint: Material
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: Material
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: material.surface.material.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: material.surface.material.factory_or_template

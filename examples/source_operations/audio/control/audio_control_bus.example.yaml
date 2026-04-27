@@ -1,0 +1,44 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_AUDIO_CONTROL_AUDIO_CONTROL_BUS
+  operation_name: audio.control.audio_control_bus.example
+  description: Template for Audio/Control/AudioControlBus.
+  tags:
+  - audio
+  - audio_control_bus
+  - control
+  - example
+  template_key: Audio/Control/AudioControlBus
+  codex_ready: true
+handler:
+  module: domains.audio.scripts.control.audio_control_bus
+  class: AudioControlBusAction
+asset:
+  domain: Audio
+  family: Control
+  type: AudioControlBus
+target:
+  asset_path: /Game/Examples/Audio/Control/AudioControlBus/EX_AudioControlBus
+  class_hint: AudioControlBus
+  create_if_missing: true
+strategy:
+  create_strategy: factory_or_template
+  factory_hint: ''
+  parent_class: ''
+  asset_class: AudioControlBus
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: audio.control.audio_control_bus.factory_or_template
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: audio.control.audio_control_bus.factory_or_template

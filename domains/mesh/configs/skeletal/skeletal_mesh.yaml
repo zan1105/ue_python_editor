@@ -1,0 +1,45 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: TPL_MESH_SKELETAL_SKELETAL_MESH
+  operation_name: mesh.skeletal.skeletal_mesh.template
+  description: Template for Mesh/Skeletal/SkeletalMesh.
+  tags:
+  - mesh
+  - skeletal
+  - skeletal_mesh
+  template_key: Mesh/Skeletal/SkeletalMesh
+  codex_ready: true
+handler:
+  module: domains.mesh.scripts.skeletal.skeletal_mesh
+  class: SkeletalMeshAction
+asset:
+  domain: Mesh
+  family: Skeletal
+  type: SkeletalMesh
+target:
+  asset_path: /Game/Templates/Mesh/Skeletal/SkeletalMesh/T_SkeletalMesh
+  class_hint: SkeletalMesh
+  create_if_missing: true
+strategy:
+  create_strategy: import_or_existing
+  factory_hint: ''
+  parent_class: ''
+  asset_class: SkeletalMesh
+  template_asset_path: ''
+  notes:
+  - Preferred flow is import or edit existing asset.
+source:
+  import_file: ''
+  template_asset_path: ''
+params:
+  set_editor_properties: {}
+  import_file: ''
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: mesh.skeletal.skeletal_mesh.import_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: mesh.skeletal.skeletal_mesh.import_or_existing

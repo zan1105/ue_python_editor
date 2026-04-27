@@ -1,0 +1,61 @@
+schema:
+  id: ue.asset.operation
+  version: 1.0.0
+meta:
+  operation_id: EX_ANIMATION_CONTROL_ANIMATION_MONTAGE
+  operation_name: animation.control.animation_montage.example
+  description: Template for Animation/Control/AnimationMontage.
+  tags:
+  - animation
+  - animation_montage
+  - control
+  - example
+  template_key: Animation/Control/AnimationMontage
+  codex_ready: true
+handler:
+  module: domains.animation.scripts.control.animation_montage
+  class: AnimationMontageAction
+asset:
+  domain: Animation
+  family: Control
+  type: AnimationMontage
+target:
+  asset_path: /Game/Examples/Animation/Control/AnimationMontage/EX_AnimationMontage
+  class_hint: AnimMontage
+  create_if_missing: true
+strategy:
+  create_strategy: template_or_existing
+  factory_hint: AnimMontageFactory
+  parent_class: ''
+  asset_class: AnimMontage
+  template_asset_path: ''
+  notes: []
+source:
+  import_file: ''
+  template_asset_path: /Game/Templates/Animation/Control/AnimationMontage/T_AnimationMontage
+params:
+  set_editor_properties:
+    enable_auto_blend_out: true
+    rate_scale: 1.0
+    sync_group: Combat
+  factory_properties:
+    target_skeleton:
+      __type: asset
+      asset_path: /Game/Examples/Characters/SK_Example_Skeleton.SK_Example_Skeleton
+    source_animation:
+      __type: asset
+      asset_path: /Game/Examples/Animation/Sequence/AS_Example_Attack.AS_Example_Attack
+  animation_authoring:
+  - op: set_properties
+    properties:
+      preview_base_pose:
+        __type: asset
+        asset_path: /Game/Examples/Animation/Sequence/AS_Example_Idle.AS_Example_Idle
+  - op: save_asset
+merge:
+  allow_same_target_merge: true
+  compatibility_bucket: animation.control.animation_montage.template_or_existing
+job:
+  output_format: json
+  recommended_jobs_dir: jobs
+  merge_group_hint: animation.control.animation_montage.template_or_existing
