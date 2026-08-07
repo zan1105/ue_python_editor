@@ -84,10 +84,16 @@ class GenericAssetAction(BaseAction):
             ue_ops.save_asset(asset)
             changed = True
         elif create_strategy == 'special_input_mapping_context':
-            asset = ue_ops.create_or_update_input_mapping_context(target, spec, params)
-            ue_ops.set_editor_properties(asset, params.get('set_editor_properties', {}))
-            ue_ops.save_asset(asset)
-            changed = True
+            asset, b_mapping_context_changed = ue_ops.create_or_update_input_mapping_context(
+                target,
+                spec,
+                params,
+            )
+            input_mapping_property_updates = params.get('set_editor_properties', {})
+            if b_mapping_context_changed or input_mapping_property_updates:
+                ue_ops.set_editor_properties(asset, input_mapping_property_updates)
+                ue_ops.save_asset(asset)
+                changed = True
         elif create_strategy == 'special_external_file':
             output_file = params.get('output_file') or target.get('asset_path', '')
             body = params.get('body', '# generated python script\n')

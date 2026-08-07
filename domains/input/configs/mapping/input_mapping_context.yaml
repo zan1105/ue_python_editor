@@ -35,6 +35,8 @@ source:
 params:
   set_editor_properties: {}
   key_mappings: []
+  remove_mappings: []
+  replace_mapping_keys: []
 merge:
   allow_same_target_merge: true
   compatibility_bucket: input.mapping.input_mapping_context.special_input_mapping_context

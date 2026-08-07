@@ -30,11 +30,14 @@ strategy:
   template_asset_path: ''
   notes:
   - Read-only asset inventory and property-export operation.
+  - Set asset_paths_mode to exact with a non-empty asset_paths list to audit only those assets.
 params:
   reports:
   - report_id: example_inventory
     package_paths:
     - /Game
+    asset_paths: []
+    asset_paths_mode: union
     recursive: true
     class_names: []
     include_asset_registry_tags:
@@ -43,6 +46,7 @@ params:
     include_properties: []
     include_referencers: false
     include_dependencies: false
+    include_widget_tree: false
     output_file: Saved/Logs/PIE/example_asset_report.json
 merge:
   allow_same_target_merge: true

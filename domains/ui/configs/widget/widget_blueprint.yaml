@@ -28,7 +28,8 @@ strategy:
   parent_class: UserWidget
   asset_class: WidgetBlueprint
   template_asset_path: ''
-  notes: []
+  notes:
+  - Child rows may use insert_before plus insert_before_reappend with complete slot_props to place a widget without rebuilding the existing tree.
 source:
   import_file: ''
   template_asset_path: ''

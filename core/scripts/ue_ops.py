@@ -2220,6 +2220,15 @@ def _resolve_asset_object_path(asset_data: Any) -> str:
     return package_name
 
 
+def _is_valid_asset_data(asset_data: Any) -> bool:
+    if asset_data is None:
+        return False
+    try:
+        return bool(require_unreal().AssetRegistryHelpers.is_valid(asset_data))
+    except Exception:
+        return bool(_resolve_asset_object_path(asset_data) and _resolve_asset_class_name(asset_data))
+
+
 def _serialize_unreal_value(value: Any, depth: int = 0):
     if depth > 4:
         return str(value)
@@ -2227,8 +2236,35 @@ def _serialize_unreal_value(value: Any, depth: int = 0):
         return value
     if isinstance(value, (list, tuple, set)):
         return [_serialize_unreal_value(item, depth + 1) for item in value]
+    mapping_items = None
     if isinstance(value, dict):
-        return {str(k): _serialize_unreal_value(v, depth + 1) for k, v in value.items()}
+        mapping_items = list(value.items())
+    else:
+        items_method = getattr(value, 'items', None)
+        if callable(items_method):
+            try:
+                mapping_items = list(items_method())
+            except Exception:
+                mapping_items = None
+        if mapping_items is None:
+            keys_method = getattr(value, 'keys', None)
+            if callable(keys_method):
+                try:
+                    mapping_items = [(key, value[key]) for key in keys_method()]
+                except Exception:
+                    mapping_items = None
+    if mapping_items is not None:
+        serialized_map = {}
+        for key, item in mapping_items:
+            serialized_key = _serialize_unreal_value(key, depth + 1)
+            if isinstance(serialized_key, str):
+                key_text = serialized_key
+            elif isinstance(serialized_key, (bool, int, float)) or serialized_key is None:
+                key_text = str(serialized_key)
+            else:
+                key_text = json.dumps(serialized_key, ensure_ascii=False, sort_keys=True)
+            serialized_map[key_text] = _serialize_unreal_value(item, depth + 1)
+        return serialized_map
 
     try:
         if hasattr(value, 'get_path_name'):
@@ -2260,6 +2296,171 @@ def _serialize_unreal_value(value: Any, depth: int = 0):
         return str(value)
     except Exception:
         return '<unserializable>'
+
+
+def _try_get_editor_property(obj: Any, property_name: str):
+    if obj is None:
+        return None
+    try:
+        return obj.get_editor_property(property_name)
+    except Exception:
+        try:
+            return getattr(obj, property_name)
+        except Exception:
+            return None
+
+
+def _describe_widget_slot(slot: Any):
+    if slot is None:
+        return {}
+
+    slot_row = {
+        'class': '',
+        'properties': {},
+    }
+    try:
+        slot_row['class'] = slot.get_class().get_name()
+    except Exception:
+        slot_row['class'] = type(slot).__name__
+
+    for property_name in (
+        'padding',
+        'horizontal_alignment',
+        'vertical_alignment',
+        'position',
+        'size',
+        'auto_size',
+        'z_order',
+        'fill_width',
+        'fill_height',
+    ):
+        property_value = _try_get_editor_property(slot, property_name)
+        if property_value is not None:
+            slot_row['properties'][property_name] = _serialize_unreal_value(property_value)
+
+    layout_data = _try_get_editor_property(slot, 'layout_data')
+    if layout_data is not None:
+        layout_row = {}
+        for property_name in ('offsets', 'anchors', 'alignment'):
+            property_value = _try_get_editor_property(layout_data, property_name)
+            if property_value is not None:
+                layout_row[property_name] = _serialize_unreal_value(property_value)
+        if layout_row:
+            slot_row['properties']['layout_data'] = layout_row
+
+    return slot_row
+
+
+def _describe_widget_tree(widget_blueprint: Any):
+    widget_tree = _resolve_widget_tree(widget_blueprint)
+    if widget_tree is None:
+        helper_class_name = str(os.environ.get('UE_PYTHON_EDITOR_WIDGET_HELPER_CLASS', '')).strip()
+        helper_class = getattr(require_unreal(), helper_class_name, None) if helper_class_name else None
+        if helper_class is not None:
+            try:
+                helper_report_json = helper_class.get_widget_blueprint_source_tree_json(widget_blueprint)
+                helper_report = json.loads(str(helper_report_json)) if helper_report_json else None
+                if isinstance(helper_report, dict):
+                    return helper_report
+            except Exception as exc:
+                return {
+                    'root_resolution': 'unavailable',
+                    'surface_status': 'lookup_only_no_root',
+                    'widget_count': 0,
+                    'widgets': [],
+                    'error': f'Widget helper report failed: {exc}',
+                }
+        return {
+            'root_resolution': 'unavailable',
+            'surface_status': 'lookup_only_no_root',
+            'widget_count': 0,
+            'widgets': [],
+        }
+
+    root_widget = None
+    for property_name in ('root_widget', 'RootWidget'):
+        root_widget = _try_get_editor_property(widget_tree, property_name)
+        if root_widget is not None:
+            break
+    if root_widget is None:
+        return {
+            'root_resolution': 'resolved',
+            'surface_status': 'missing_root_widget',
+            'widget_count': 0,
+            'widgets': [],
+        }
+
+    widget_rows = []
+    visited_paths = set()
+
+    def visit_widget(widget: Any, parent_name: str, depth: int) -> None:
+        if widget is None:
+            return
+
+        try:
+            widget_path = str(widget.get_path_name())
+        except Exception:
+            widget_path = f'{id(widget)}'
+        if widget_path in visited_paths:
+            return
+        visited_paths.add(widget_path)
+
+        try:
+            widget_name = str(widget.get_name())
+        except Exception:
+            widget_name = ''
+        try:
+            widget_class = str(widget.get_class().get_name())
+        except Exception:
+            widget_class = type(widget).__name__
+
+        widget_row = {
+            'name': widget_name,
+            'class': widget_class,
+            'parent': parent_name,
+            'depth': depth,
+        }
+
+        slot_row = _describe_widget_slot(_try_get_editor_property(widget, 'slot'))
+        if slot_row:
+            widget_row['slot'] = slot_row
+
+        widget_properties = {}
+        for property_name in (
+            'visibility',
+            'is_enabled',
+            'render_opacity',
+            'text',
+            'auto_wrap_text',
+            'wrap_text_at',
+        ):
+            property_value = _try_get_editor_property(widget, property_name)
+            if property_value is not None:
+                widget_properties[property_name] = _serialize_unreal_value(property_value)
+        if widget_properties:
+            widget_row['properties'] = widget_properties
+
+        widget_rows.append(widget_row)
+
+        try:
+            child_count = int(widget.get_children_count())
+        except Exception:
+            child_count = 0
+        for child_index in range(child_count):
+            try:
+                child_widget = widget.get_child_at(child_index)
+            except Exception:
+                child_widget = None
+            visit_widget(child_widget, widget_name, depth + 1)
+
+    visit_widget(root_widget, '', 0)
+    return {
+        'root_resolution': 'resolved',
+        'surface_status': 'ready',
+        'root_widget': widget_rows[0] if widget_rows else {},
+        'widget_count': len(widget_rows),
+        'widgets': widget_rows,
+    }
 
 
 def _extract_asset_registry_tags(asset_data: Any, requested_tags: Any):
@@ -2321,21 +2522,31 @@ def _collect_dependencies_for_asset(asset_path: str):
 
 
 def _collect_report_assets(report: Dict[str, Any]):
+    ue = require_unreal()
     registry = _asset_registry()
-    package_paths = report.get('package_paths', ['/Game'])
-    if isinstance(package_paths, str):
-        package_paths = [package_paths]
-    if not isinstance(package_paths, list) or not package_paths:
-        raise RuntimeError('asset report package_paths must be a non-empty list or string')
-
-    recursive = bool(report.get('recursive', True))
-    rows_by_object_path = {}
+    asset_paths_mode = str(report.get('asset_paths_mode', 'union')).strip().lower() or 'union'
+    if asset_paths_mode not in {'union', 'exact'}:
+        raise RuntimeError("asset report asset_paths_mode must be 'union' or 'exact'")
 
     explicit_asset_paths = report.get('asset_paths', [])
     if isinstance(explicit_asset_paths, str):
         explicit_asset_paths = [explicit_asset_paths]
     if explicit_asset_paths and not isinstance(explicit_asset_paths, list):
         raise RuntimeError('asset report asset_paths must be a list or string')
+    explicit_asset_paths = [str(path).strip() for path in explicit_asset_paths if str(path).strip()]
+    if asset_paths_mode == 'exact' and not explicit_asset_paths:
+        raise RuntimeError("asset report asset_paths_mode 'exact' requires a non-empty asset_paths list")
+
+    package_paths = report.get('package_paths', ['/Game'])
+    if isinstance(package_paths, str):
+        package_paths = [package_paths]
+    if asset_paths_mode == 'union' and (not isinstance(package_paths, list) or not package_paths):
+        raise RuntimeError('asset report package_paths must be a non-empty list or string')
+    if asset_paths_mode == 'exact':
+        package_paths = []
+
+    recursive = bool(report.get('recursive', True))
+    rows_by_object_path = {}
 
     for package_path in package_paths:
         clean_package_path = str(package_path).strip()
@@ -2348,23 +2559,42 @@ def _collect_report_assets(report: Dict[str, Any]):
         for asset_data in asset_data_rows or []:
             rows_by_object_path[_resolve_asset_object_path(asset_data)] = asset_data
 
-    for asset_path in explicit_asset_paths or []:
-        clean_asset_path = str(asset_path).strip()
-        if not clean_asset_path:
-            continue
+    unresolved_asset_paths = []
+    for clean_asset_path in explicit_asset_paths:
         package_name = clean_asset_path.split('.', 1)[0]
         asset_name = package_name.rsplit('/', 1)[-1]
-        try:
-            asset_data = registry.get_asset_by_object_path(clean_asset_path)
-        except Exception:
-            asset_data = None
-        if not asset_data:
+        canonical_object_path = f'{package_name}.{asset_name}'
+        candidate_paths = (
+            [clean_asset_path, canonical_object_path]
+            if '.' in clean_asset_path
+            else [canonical_object_path]
+        )
+
+        asset_data = None
+        for candidate_path in candidate_paths:
             try:
-                asset_data = registry.get_asset_by_object_path(f'{package_name}.{asset_name}')
+                soft_object_path = ue.SoftObjectPath(candidate_path)
+                asset_data = registry.get_asset_by_object_path(soft_object_path)
+            except TypeError:
+                try:
+                    asset_data = registry.get_asset_by_object_path(candidate_path)
+                except Exception:
+                    asset_data = None
             except Exception:
                 asset_data = None
-        if asset_data:
+            if _is_valid_asset_data(asset_data):
+                break
+
+        if _is_valid_asset_data(asset_data):
             rows_by_object_path[_resolve_asset_object_path(asset_data)] = asset_data
+        elif asset_paths_mode == 'exact':
+            unresolved_asset_paths.append(clean_asset_path)
+
+    if unresolved_asset_paths:
+        raise RuntimeError(
+            'asset report exact asset_paths could not be resolved: '
+            + ', '.join(unresolved_asset_paths)
+        )
 
     return list(rows_by_object_path.values())
 
@@ -2404,6 +2634,7 @@ def generate_asset_reports(rows: Any):
 
         include_referencers = bool(row.get('include_referencers', False))
         include_dependencies = bool(row.get('include_dependencies', False))
+        include_widget_tree = bool(row.get('include_widget_tree', False))
         include_properties = row.get('include_properties', [])
         if isinstance(include_properties, str):
             include_properties = [include_properties]
@@ -2496,6 +2727,19 @@ def generate_asset_reports(rows: Any):
                 if property_errors:
                     asset_row['property_errors'] = property_errors
 
+            if include_widget_tree:
+                loaded_asset = load_asset(object_path or package_name)
+                if loaded_asset is not None:
+                    asset_row['widget_tree'] = _describe_widget_tree(loaded_asset)
+                else:
+                    asset_row['widget_tree'] = {
+                        'root_resolution': 'unavailable',
+                        'surface_status': 'lookup_only_no_root',
+                        'widget_count': 0,
+                        'widgets': [],
+                        'error': 'Failed to load asset',
+                    }
+
             if include_referencers:
                 referencers = find_asset_referencers(package_name)
                 asset_row['referencers'] = referencers
@@ -2527,9 +2771,11 @@ def generate_asset_reports(rows: Any):
             'report_id': report_id,
             'package_paths': row.get('package_paths', ['/Game']),
             'asset_paths': row.get('asset_paths', []),
+            'asset_paths_mode': row.get('asset_paths_mode', 'union'),
             'class_names': class_names,
             'include_referencers': include_referencers,
             'include_dependencies': include_dependencies,
+            'include_widget_tree': include_widget_tree,
             'include_properties': include_properties,
             'include_properties_by_class': include_properties_by_class,
             'matched_count': len(matched_assets),
@@ -3067,6 +3313,123 @@ def _try_add_source_widget(widget_blueprint, widget_class, widget_name: str, par
         return None, str(exc)
 
 
+def _move_source_widget_before(
+    widget_blueprint,
+    widget,
+    widget_name: str,
+    parent_name: str,
+    before_name: str,
+    slot_props: Dict[str, Any],
+    reappend_rows: Any,
+):
+    if not before_name:
+        return
+    if not parent_name:
+        raise RuntimeError(f'Widget "{widget_name}" insert_before requires a named parent')
+    if not isinstance(slot_props, dict) or not slot_props:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before requires complete slot_props because moving recreates its panel slot'
+        )
+
+    ue = require_unreal()
+    parent_widget = ue.EditorUtilityLibrary.find_source_widget_by_name(
+        widget_blueprint,
+        parent_name,
+    )
+    before_widget = ue.EditorUtilityLibrary.find_source_widget_by_name(
+        widget_blueprint,
+        before_name,
+    )
+    if parent_widget is None:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before parent not found: {parent_name}'
+        )
+    if before_widget is None:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before target not found: {before_name}'
+        )
+
+    try:
+        current_index = int(parent_widget.get_child_index(widget))
+        before_index = int(parent_widget.get_child_index(before_widget))
+    except Exception as exc:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before could not inspect parent order: {exc}'
+        ) from exc
+    if current_index < 0 or before_index < 0:
+        raise RuntimeError(
+            f'Widget "{widget_name}" and insert_before target "{before_name}" must share parent "{parent_name}"'
+        )
+
+    if current_index + 1 == before_index:
+        return
+    if not isinstance(reappend_rows, list) or not reappend_rows:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before requires insert_before_reappend because this UE Python runtime cannot insert panel children by index'
+        )
+
+    if current_index < before_index:
+        try:
+            if not bool(parent_widget.remove_child(widget)):
+                raise RuntimeError('remove_child returned false')
+            parent_widget.add_child(widget)
+        except Exception as exc:
+            raise RuntimeError(
+                f'Widget "{widget_name}" insert_before could not normalize its position: {exc}'
+            ) from exc
+
+    try:
+        before_index = int(parent_widget.get_child_index(before_widget))
+        trailing_widgets = [
+            parent_widget.get_child_at(index)
+            for index in range(before_index, int(parent_widget.get_children_count()))
+            if parent_widget.get_child_at(index) != widget
+        ]
+        trailing_names = [str(item.get_name()) for item in trailing_widgets]
+    except Exception as exc:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before could not inspect trailing siblings: {exc}'
+        ) from exc
+
+    declared_names = [
+        str(row.get('name', '')).strip()
+        for row in reappend_rows
+        if isinstance(row, dict)
+    ]
+    if trailing_names != declared_names:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before_reappend must exactly match trailing sibling order; '
+            f'actual={trailing_names}, declared={declared_names}'
+        )
+
+    for trailing_widget, row in zip(trailing_widgets, reappend_rows):
+        restore_props = row.get('slot_props', {}) if isinstance(row, dict) else {}
+        if not isinstance(restore_props, dict) or not restore_props:
+            raise RuntimeError(
+                f'Widget "{widget_name}" insert_before_reappend row requires complete slot_props: {row}'
+            )
+        try:
+            if not bool(parent_widget.remove_child(trailing_widget)):
+                raise RuntimeError('remove_child returned false')
+            restored_slot = parent_widget.add_child(trailing_widget)
+            if restored_slot is None:
+                restored_slot = _try_get_editor_property(trailing_widget, 'slot')
+            if restored_slot is None:
+                raise RuntimeError('add_child did not return or assign a panel slot')
+            set_editor_properties(restored_slot, restore_props)
+        except Exception as exc:
+            raise RuntimeError(
+                f'Widget "{widget_name}" insert_before failed while restoring "{trailing_widget.get_name()}": {exc}'
+            ) from exc
+
+    resolved_index = int(parent_widget.get_child_index(widget))
+    resolved_before_index = int(parent_widget.get_child_index(before_widget))
+    if resolved_index + 1 != resolved_before_index:
+        raise RuntimeError(
+            f'Widget "{widget_name}" insert_before did not resolve immediately before "{before_name}"'
+        )
+
+
 def _resolve_widget_tree(widget_blueprint):
     candidates = (
         'widget_tree',
@@ -3245,8 +3608,18 @@ def patch_widget_tree(widget_blueprint, params: Dict[str, Any]):
                 raise RuntimeError(
                     f'Failed to add widget "{child_name}" ({child_class}) with parent "{child_parent}"'
                 )
-        set_editor_properties(widget, child.get('props', {}))
+        child_parent = str(child.get('parent', '')).strip()
         slot_props = child.get('slot_props', {})
+        _move_source_widget_before(
+            widget_blueprint,
+            widget,
+            child_name,
+            child_parent,
+            str(child.get('insert_before', '')).strip(),
+            slot_props,
+            child.get('insert_before_reappend', []),
+        )
+        set_editor_properties(widget, child.get('props', {}))
         if isinstance(slot_props, dict) and slot_props:
             slot = None
             try:
@@ -3553,8 +3926,23 @@ def _build_input_mapping_subobjects(owner: Any, specs: Any, kind: str, mapping_i
 
 def create_or_update_input_mapping_context(target: Dict[str, Any], strategy: Dict[str, Any], params: Dict[str, Any]):
     ue = require_unreal()
-    asset, _ = load_or_prepare_asset(target, strategy, params)
+    asset, asset_state = load_or_prepare_asset(target, strategy, params)
+    b_mappings_changed = asset_state in ('created', 'duplicated')
     b_reset_mappings = bool(params.get('reset_mappings', False))
+    remove_mappings = params.get('remove_mappings', [])
+    replace_mapping_keys = params.get('replace_mapping_keys', [])
+    if not isinstance(remove_mappings, list):
+        raise RuntimeError('InputMappingContext remove_mappings must be a list')
+    if not isinstance(replace_mapping_keys, list):
+        raise RuntimeError('InputMappingContext replace_mapping_keys must be a list')
+    if b_reset_mappings and remove_mappings:
+        raise RuntimeError(
+            'InputMappingContext reset_mappings and remove_mappings cannot be used together'
+        )
+    if b_reset_mappings and replace_mapping_keys:
+        raise RuntimeError(
+            'InputMappingContext reset_mappings and replace_mapping_keys cannot be used together'
+        )
     if b_reset_mappings:
         cleared = False
         try:
@@ -3576,6 +3964,7 @@ def create_or_update_input_mapping_context(target: Dict[str, Any], strategy: Dic
             pass
         if not cleared:
             raise RuntimeError('Failed to reset InputMappingContext mappings')
+        b_mappings_changed = True
 
     resolved_mappings = []
     if not b_reset_mappings:
@@ -3584,6 +3973,182 @@ def create_or_update_input_mapping_context(target: Dict[str, Any], strategy: Dic
             resolved_mappings = list(default_key_mappings.get_editor_property('mappings'))
         except Exception:
             resolved_mappings = []
+
+    requested_removals = []
+    seen_removal_paths = set()
+    for removal_index, removal in enumerate(remove_mappings):
+        if not isinstance(removal, dict):
+            raise RuntimeError(
+                f'InputMappingContext remove_mappings[{removal_index}] must be an object'
+            )
+        action_path = str(removal.get('input_action', '')).strip()
+        if not action_path:
+            raise RuntimeError(
+                f'InputMappingContext remove_mappings[{removal_index}] requires input_action'
+            )
+        action_object_path = _normalize_object_path(action_path)
+        if action_object_path in seen_removal_paths:
+            raise RuntimeError(
+                f'InputMappingContext remove_mappings contains duplicate input_action: {action_path}'
+            )
+        seen_removal_paths.add(action_object_path)
+        requested_removals.append({
+            'source_path': action_path,
+            'object_path': action_object_path,
+            'removed_count': 0,
+        })
+
+    if requested_removals:
+        retained_mappings = []
+        for mapped_entry in resolved_mappings:
+            try:
+                mapped_action = mapped_entry.get_editor_property('action')
+                mapped_action_path = str(mapped_action.get_path_name()) if mapped_action else ''
+            except Exception:
+                mapped_action_path = ''
+
+            matched_removal = next(
+                (
+                    removal
+                    for removal in requested_removals
+                    if removal['object_path'] == mapped_action_path
+                ),
+                None,
+            )
+            if matched_removal is None:
+                retained_mappings.append(mapped_entry)
+                continue
+            matched_removal['removed_count'] += 1
+
+        missing_removals = [
+            removal['source_path']
+            for removal in requested_removals
+            if removal['removed_count'] == 0
+        ]
+        if missing_removals:
+            raise RuntimeError(
+                'InputMappingContext remove_mappings did not find requested input actions: '
+                + ', '.join(missing_removals)
+            )
+        resolved_mappings = retained_mappings
+        b_mappings_changed = True
+
+    requested_replacements = []
+    seen_replacements = set()
+    for replacement_index, replacement in enumerate(replace_mapping_keys):
+        if not isinstance(replacement, dict):
+            raise RuntimeError(
+                f'InputMappingContext replace_mapping_keys[{replacement_index}] must be an object'
+            )
+        action_path = str(replacement.get('input_action', '')).strip()
+        from_key_name = str(replacement.get('from_key', '')).strip()
+        to_key_name = str(replacement.get('to_key', '')).strip()
+        expected_count = replacement.get('expected_count', 1)
+        allow_already_applied = replacement.get('allow_already_applied', False)
+        if not action_path or not from_key_name or not to_key_name:
+            raise RuntimeError(
+                f'InputMappingContext replace_mapping_keys[{replacement_index}] requires '
+                'input_action, from_key, and to_key'
+            )
+        if not isinstance(expected_count, int) or isinstance(expected_count, bool) or expected_count < 1:
+            raise RuntimeError(
+                f'InputMappingContext replace_mapping_keys[{replacement_index}] expected_count '
+                'must be a positive integer'
+            )
+        if not isinstance(allow_already_applied, bool):
+            raise RuntimeError(
+                f'InputMappingContext replace_mapping_keys[{replacement_index}] '
+                'allow_already_applied must be a boolean'
+            )
+        if from_key_name == to_key_name:
+            raise RuntimeError(
+                f'InputMappingContext replace_mapping_keys[{replacement_index}] '
+                'from_key and to_key must differ'
+            )
+
+        action_object_path = _normalize_object_path(action_path)
+        replacement_identity = (action_object_path, from_key_name)
+        if replacement_identity in seen_replacements:
+            raise RuntimeError(
+                'InputMappingContext replace_mapping_keys contains duplicate input_action/from_key: '
+                f'{action_path} / {from_key_name}'
+            )
+        seen_replacements.add(replacement_identity)
+
+        from_key = ue.Key()
+        from_key.import_text(from_key_name)
+        if from_key.export_text() != from_key_name:
+            raise RuntimeError(
+                f'InputMappingContext replacement from_key is invalid: {from_key_name}'
+            )
+        to_key = ue.Key()
+        to_key.import_text(to_key_name)
+        if to_key.export_text() != to_key_name:
+            raise RuntimeError(
+                f'InputMappingContext replacement to_key is invalid: {to_key_name}'
+            )
+
+        requested_replacements.append({
+            'source_path': action_path,
+            'object_path': action_object_path,
+            'from_key': from_key_name,
+            'to_key': to_key,
+            'to_key_name': to_key_name,
+            'expected_count': expected_count,
+            'allow_already_applied': allow_already_applied,
+            'mapping_indices': [],
+            'already_applied_indices': [],
+        })
+
+    for mapping_index, existing_mapping in enumerate(resolved_mappings):
+        try:
+            existing_action = existing_mapping.get_editor_property('action')
+            existing_action_path = existing_action.get_path_name() if existing_action else ''
+            existing_key_name = existing_mapping.get_editor_property('key').export_text()
+        except Exception:
+            continue
+        for replacement in requested_replacements:
+            if (
+                existing_action_path == replacement['object_path']
+                and existing_key_name == replacement['from_key']
+            ):
+                replacement['mapping_indices'].append(mapping_index)
+            if (
+                existing_action_path == replacement['object_path']
+                and existing_key_name == replacement['to_key_name']
+            ):
+                replacement['already_applied_indices'].append(mapping_index)
+
+    for replacement in requested_replacements:
+        source_count = len(replacement['mapping_indices'])
+        target_count = len(replacement['already_applied_indices'])
+        b_needs_replacement = (
+            source_count == replacement['expected_count']
+            and target_count == 0
+        )
+        b_already_applied = (
+            replacement['allow_already_applied']
+            and source_count == 0
+            and target_count == replacement['expected_count']
+        )
+        if not b_needs_replacement and not b_already_applied:
+            raise RuntimeError(
+                'InputMappingContext replace_mapping_keys count mismatch for '
+                f"{replacement['source_path']} / {replacement['from_key']}: "
+                f"expected source={replacement['expected_count']} and target=0, "
+                f"found source={source_count} and target={target_count}"
+            )
+        replacement['already_applied'] = b_already_applied
+
+    for replacement in requested_replacements:
+        if replacement['already_applied']:
+            continue
+        for mapping_index in replacement['mapping_indices']:
+            resolved_mappings[mapping_index].set_editor_property(
+                'key',
+                replacement['to_key'],
+            )
+            b_mappings_changed = True
 
     for mapping_index, mapping in enumerate(params.get('key_mappings', [])):
         action_path = mapping.get('input_action', '')
@@ -3606,19 +4171,21 @@ def create_or_update_input_mapping_context(target: Dict[str, Any], strategy: Dic
         mapped_entry.set_editor_property('modifiers', modifiers)
         mapped_entry.set_editor_property('triggers', triggers)
         resolved_mappings.append(mapped_entry)
+        b_mappings_changed = True
 
-    try:
-        default_key_mappings = asset.get_editor_property('default_key_mappings')
-        default_key_mappings.set_editor_property('mappings', resolved_mappings)
-        asset.set_editor_property('default_key_mappings', default_key_mappings)
-    except Exception as exc:
-        raise RuntimeError(f'Failed to write default_key_mappings for InputMappingContext: {exc}') from exc
+    if b_mappings_changed:
+        try:
+            default_key_mappings = asset.get_editor_property('default_key_mappings')
+            default_key_mappings.set_editor_property('mappings', resolved_mappings)
+            asset.set_editor_property('default_key_mappings', default_key_mappings)
+        except Exception as exc:
+            raise RuntimeError(f'Failed to write default_key_mappings for InputMappingContext: {exc}') from exc
 
-    try:
-        asset.set_editor_property('mappings', resolved_mappings)
-    except Exception:
-        pass
-    return asset
+        try:
+            asset.set_editor_property('mappings', resolved_mappings)
+        except Exception:
+            pass
+    return asset, b_mappings_changed
 
 
 def create_or_update_data_layer(target: Dict[str, Any], strategy: Dict[str, Any], params: Dict[str, Any]):
