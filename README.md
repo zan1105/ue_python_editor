@@ -37,7 +37,13 @@ UE Python API reference:
 - Refresh it with `powershell -ExecutionPolicy Bypass -File tools/update_ue_python_api_reference.ps1`.
 - Use `powershell -ExecutionPolicy Bypass -File tools/update_ue_python_api_reference.ps1 -Symbols EditorAssetLibrary,AssetRegistryHelpers` when local class pages are required for offline lookup.
 - When `ue_python_editor` needs Unreal Python API semantics or symbol lookup, consult the local snapshot first and only fall back to the live Epic docs when the snapshot is missing or clearly stale.
-- `references/ue_python_api/symbol_index.json` caches symbol-to-page mappings parsed from the local index for offline lookup tooling.
+- New snapshots are isolated by version. See `references/ue_python_api/README.md` for the active version and exact-version queries.
+
+### Unattended UE 5.9 jobs
+
+Add `--agent-mode --exit-timeout 900` to `prepare_and_run.py` or `execute_merged.py` during preflight and execution. This keeps full editor Python support and suppresses automatic MCP startup for that process. The editor writes a separate log and process result beside the job backup. A successful run requires a clean exit, a fresh AgentMode result without logged errors and a fresh summary matching every merged operation. Check the intended asset readback as well.
+
+The outer timeout is 60 seconds longer than the engine limit. Inspect the backup and target state after any interruption before rerunning a write. Use `--keep-source-control` to leave the project source control settings file untouched. Omit `--agent-mode` on older editors.
 
 Project jobs:
 - Keep project-specific source jobs in the consuming project, for example `<project>/Tools/ue_python_editor_jobs/<task_scope>/`.

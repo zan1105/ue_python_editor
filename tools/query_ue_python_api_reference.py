@@ -17,8 +17,33 @@ def framework_root_from_script() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
-def load_symbol_index(root: Path) -> List[Dict[str, object]]:
-    reference_root = root / "references" / "ue_python_api"
+def select_snapshot(root: Path, version: str | None = None) -> Path:
+    base = root / "references" / "ue_python_api"
+    active = base / "current.txt"
+    if version is None and active.is_file():
+        version = active.read_text(encoding="utf-8-sig").strip()
+    if version is None:
+        return base
+    if not re.fullmatch(r"\d+\.\d+", version):
+        raise ValueError("expected a major.minor API version")
+    candidate = base / "versions" / version
+    for path in (candidate, base):
+        if snapshot_version(path) == version:
+            return path
+    raise ValueError(f"No matching offline API. Run tools/update_ue_python_api_reference.ps1 -Version {version}")
+
+
+def snapshot_version(path: Path) -> str | None:
+    index = path / "index.html"
+    if not index.is_file():
+        return None
+    with index.open(encoding="utf-8-sig") as stream:
+        match = re.search(r"<title>.*?Unreal Python (\d+\.\d+)\b", stream.read(4096))
+    return match[1] if match else None
+
+
+def load_symbol_index(root: Path, version: str | None = None) -> List[Dict[str, object]]:
+    reference_root = select_snapshot(root, version)
     symbol_index_path = reference_root / "symbol_index.json"
     if symbol_index_path.is_file():
         return normalize_symbol_rows(reference_root, json.loads(symbol_index_path.read_text(encoding="utf-8-sig")))
@@ -62,8 +87,8 @@ def normalize_symbol_rows(reference_root: Path, rows: List[Dict[str, object]]) -
     return normalized
 
 
-def query_symbols(root: Path, symbols: List[str]) -> List[Dict[str, object]]:
-    rows = load_symbol_index(root)
+def query_symbols(root: Path, symbols: List[str], version: str | None = None) -> List[Dict[str, object]]:
+    rows = load_symbol_index(root, version)
     by_lower = {str(row["symbol"]).lower(): row for row in rows}
     results: List[Dict[str, object]] = []
     for symbol in symbols:
@@ -99,13 +124,19 @@ def query_symbols(root: Path, symbols: List[str]) -> List[Dict[str, object]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Query the local UE Python API reference snapshot.")
     parser.add_argument("--root", default=str(framework_root_from_script()), help="Path to the ue_python_editor framework root")
+    parser.add_argument("--version", help="Require an exact major.minor version. Defaults to the last activated snapshot.")
     parser.add_argument("--symbol", action="append", required=True, help="Exact Unreal Python symbol name, for example EditorAssetLibrary")
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
+    try:
+        snapshot = select_snapshot(root, args.version)
+    except ValueError as exc:
+        parser.error(str(exc))
     payload = {
-        "reference_root": str((root / "references" / "ue_python_api").resolve()),
-        "results": query_symbols(root, list(args.symbol)),
+        "reference_root": str(snapshot),
+        "version": snapshot_version(snapshot),
+        "results": query_symbols(root, list(args.symbol), args.version),
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
 

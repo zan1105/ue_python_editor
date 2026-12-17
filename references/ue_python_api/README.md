@@ -5,8 +5,14 @@ This folder stores a local snapshot of the official Unreal Engine Python API lan
 Source:
 - <https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/>
 
-Refresh:
-- `powershell -ExecutionPolicy Bypass -File tools/update_ue_python_api_reference.ps1`
+From the framework root in PowerShell
+
+```powershell
+./tools/update_ue_python_api_reference.ps1 -Version 5.9 -Symbols EditorAssetSubsystem,ToolsetDefinition,AgentSkillToolset
+python tools/query_ue_python_api_reference.py --version 5.9 --symbol ToolsetDefinition
+```
+
+The updater verifies the version in the Epic page title and uses the ignored cache `versions/<major.minor>/`. After a successful refresh, `current.txt` selects the default snapshot. A custom `-OutputDir` keeps the active version unchanged. The bundled legacy index remains available through `--version 5.7`. Explicit versions never fall back to a different release.
 
 Current files:
 - `index.html`: downloaded landing page snapshot

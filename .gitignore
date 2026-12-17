@@ -7,3 +7,5 @@ jobs/*
 !jobs/examples/**
 jobs/_merged/
 jobs/_backups/
+references/ue_python_api/versions/
+references/ue_python_api/current.txt

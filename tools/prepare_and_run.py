@@ -97,8 +97,13 @@ def main() -> int:
     parser.add_argument('--editor-cmd', default='')
     parser.add_argument('--backup-root', type=Path, default=None)
     parser.add_argument('--print-only', action='store_true')
+    parser.add_argument('--agent-mode', action='store_true', help='Require UE 5.9 AgentMode process and task evidence')
+    parser.add_argument('--exit-timeout', type=int, default=900)
+    parser.add_argument('--keep-source-control', action='store_true')
     parser.add_argument('--job', action='append', dest='jobs')
     args = parser.parse_args()
+    if args.agent_mode and args.exit_timeout <= 0:
+        parser.error('--exit-timeout must be positive')
 
     root = args.root.resolve()
     if not root.exists():
@@ -155,6 +160,10 @@ def main() -> int:
     ]
     if args.print_only:
         exec_cmd.append('--print-only')
+    if args.agent_mode:
+        exec_cmd.extend(['--agent-mode', '--exit-timeout', str(args.exit_timeout)])
+    if args.keep_source_control:
+        exec_cmd.append('--keep-source-control')
 
     return subprocess.run(exec_cmd, check=False).returncode
 

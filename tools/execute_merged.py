@@ -5,8 +5,9 @@ import json
 import os
 import platform
 import subprocess
+import time
 from datetime import datetime
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 
@@ -119,15 +120,20 @@ def load_plan_summary(merged_json: Path) -> dict:
     }
 
 
-def build_command(editor_cmd: Path, project: Path, merged_entry: Path) -> list[str]:
-    return [
+def build_command(editor_cmd: Path, project: Path, merged_entry: Path,
+                  agent_result: Path | None = None, timeout: int = 900) -> list[str]:
+    command = [
         str(editor_cmd),
         str(project),
         f'-ExecutePythonScript={merged_entry}',
-        '-unattended',
         '-nop4',
-        '-nosplash',
-        '-log',
+    ]
+    if agent_result is None:
+        return command + ['-unattended', '-nosplash', '-log']
+    return command + [
+        '-AgentMode', f'-ExitTimeout={timeout}', f'-NoProgressTimeout={min(300, timeout)}',
+        f'-ResultFile={agent_result}', f'-AbsLog={agent_result.with_suffix(".log")}',
+        '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False',
     ]
 
 
@@ -153,6 +159,27 @@ def load_runtime_summary(summary_path: Path) -> dict | None:
     except Exception:
         return None
     return payload if isinstance(payload, dict) else None
+
+
+def agent_proof_error(result: dict, started: int) -> str | None:
+    """A clean process exit alone cannot prove a merged job ran."""
+    for key in ('agent_result', 'summary_output'):
+        path = Path(result[key])
+        if not path.is_file() or path.stat().st_mtime_ns < started:
+            return f'Missing or stale {key}'
+    process = load_runtime_summary(Path(result['agent_result']))
+    if not process or process.get('agent_mode') is not True:
+        return 'Missing UE AgentMode result'
+    result['agent_reason'] = process.get('reason')
+    log = process.get('log')
+    if process.get('exit_code') != 0 or process.get('reason') != 'ok' or not isinstance(log, dict) or log.get('errors') != 0:
+        return 'Unclean UE AgentMode result. Inspect the result file and editor log.'
+    summary = result.get('runtime_summary') or {}
+    count = result['plan_summary']['operation_count']
+    if (summary.get('total_operations') != count or summary.get('success_operations') != count
+            or summary.get('failed_operations') != 0):
+        return 'Runtime operation counts do not match the merged plan'
+    return None
 
 
 def write_result(backup_dir: Path | None, result: dict) -> None:
@@ -191,7 +218,11 @@ def main() -> int:
     parser.add_argument('--backup-dir', default='')
     parser.add_argument('--print-only', action='store_true')
     parser.add_argument('--keep-source-control', action='store_true')
+    parser.add_argument('--agent-mode', action='store_true', help='Use UE 5.9 unattended mode and verify process and task results')
+    parser.add_argument('--exit-timeout', type=int, default=900, help='AgentMode time limit in seconds')
     args = parser.parse_args()
+    if args.agent_mode and args.exit_timeout <= 0:
+        parser.error('--exit-timeout must be positive')
 
     result = {
         'timestamp': datetime.now().isoformat(),
@@ -243,7 +274,11 @@ def main() -> int:
             }
         )
 
-        cmd = build_command(editor_cmd, project, merged_entry)
+        agent_result = None
+        if args.agent_mode:
+            agent_result = (backup_dir or merged_entry.parent) / (merged_entry.stem + '.result.json')
+            result['agent_result'] = str(agent_result)
+        cmd = build_command(editor_cmd, project, merged_entry, agent_result, args.exit_timeout)
         display_command = subprocess.list2cmdline(cmd)
         write_execution_command(backup_dir, display_command)
 
@@ -266,13 +301,17 @@ def main() -> int:
         print_and_persist(result, backup_dir)
         return 0
 
+    started = time.time_ns()
     try:
-        if not args.keep_source_control:
-            with temporarily_disable_source_control(project) as source_control_override:
-                result['source_control_override'] = source_control_override
-                cp = subprocess.run(result['command'], check=False, env=build_editor_environment(project, merged_entry))
-        else:
-            cp = subprocess.run(result['command'], check=False, env=build_editor_environment(project, merged_entry))
+        with ExitStack() as stack:
+            if not args.keep_source_control:
+                result['source_control_override'] = stack.enter_context(temporarily_disable_source_control(project))
+            cp = subprocess.run(result['command'], check=False, env=build_editor_environment(project, merged_entry),
+                                timeout=args.exit_timeout + 60 if args.agent_mode else None)
+    except subprocess.TimeoutExpired:
+        result.update(executed=True, status='outer_timeout', returncode=124)
+        print_and_persist(result, backup_dir)
+        return 124
     except OSError as exc:
         result['status'] = 'launch_error'
         result['launch_error'] = str(exc)
@@ -286,10 +325,13 @@ def main() -> int:
     runtime_summary = load_runtime_summary(Path(result['summary_output']))
     if runtime_summary is not None:
         result['runtime_summary'] = runtime_summary
-        failed_operations = int(runtime_summary.get('failed_operations', 0) or 0)
-        if failed_operations > 0 and result['returncode'] == 0:
+        if not args.agent_mode and int(runtime_summary.get('failed_operations', 0) or 0) > 0 and result['returncode'] == 0:
             result['status'] = 'executed_with_plan_failures'
             result['returncode'] = 1
+    if args.agent_mode and cp.returncode == 0:
+        error = agent_proof_error(result, started)
+        if error:
+            result.update(status='agent_proof_failed', error=error, returncode=1)
     print_and_persist(result, backup_dir)
     return int(result['returncode'] or 0)
 
